@@ -4,7 +4,7 @@ What each screen does and how it looks today. If the product differs from this p
 
 ## How it looks
 
-Taken from a dashboard picture the owner chose. It is someone else's design, so it guides the feel and is not copied or kept here. The pictures below are drawn from that feel. **Draft: they wait for the owner's approval.**
+Taken from a dashboard picture the owner chose. It is someone else's design, so it guides the feel and is not copied or kept here. The pictures below are drawn from that feel.
 
 - **Feel:** calm, roomy and friendly. A greeting by name opens the first page.
 - **Colors:** white cards on a very pale lavender page. One strong violet-blue for the menu, main buttons and whatever is selected. Near-black for text and the most important button. Green and red only for status. Light and dark versions.
