@@ -51,35 +51,35 @@ These amounts are guesses until real use is measured. Thinking is the least cert
 
 ## Steps
 
-One after the other, on one branch. Each needs the one before it. Only files in `trial/` change. Nothing goes into `main` without the owner's approval.
+One after the other, on one branch. Each needs the one before it. Only files in `trial/` change. Nothing goes into `main` without the owner's approval. Tests run with `node --test trial/logic.test.mjs`. Open boxes in T2 and T3 need the real AI, which only the owner's own page can ask.
 
 ### T1. The daily form
 
-- [ ] Depends on: nothing
-- [ ] Files: `trial/index.html`, `trial/logic.js`, `trial/logic.test.mjs`
-- [ ] Change: both pages, Skip, Copy yesterday, Next day, the time counter, and data that stays
-- [ ] Result: the owner can fill in several days, and an open idea returns each day until it is closed
-- [ ] Unit: the rules in acceptance checks 2, 17, 18, 20, 21, 22, 23 and 25 of the design
-- [ ] Live: in a browser at phone and computer size, go through three days, close one idea, reload, and find everything still there
-- [ ] Perf: the step from one project to the next takes under 0.2 seconds
+- [x] Depends on: nothing
+- [x] Files: `trial/index.html`, `trial/logic.js`, `trial/logic.test.mjs`
+- [x] Change: both pages, Skip, Copy yesterday, Next day, the time counter, and data that stays
+- [x] Result: the owner can fill in several days, and an open idea returns each day until it is closed
+- [x] Unit: the rules in acceptance checks 2, 17, 18, 20, 21, 22, 23 and 25 of the design
+- [x] Live: in a browser at phone and computer size, go through three days, close one idea, reload, and find everything still there
+- [x] Perf: the step from one project to the next takes under 0.2 seconds
 
 ### T2. Sorting and what changes
 
-- [ ] Depends on: T1
-- [ ] Files: the same, and `trial/sorting.js` with the AI instructions
-- [ ] Change: sorting, comparing, What changes, Leave out, correcting, Save all, and the project pages
-- [ ] Result: the day's answers become proposed changes, and only saved ones reach the project page
-- [ ] Unit: an answer from the AI in the wrong form is refused, and acceptance checks 5, 16 and 24
+- [x] Depends on: T1
+- [x] Files: the same, and `trial/sorting.js` with the AI instructions
+- [x] Change: sorting, comparing, What changes, Leave out, correcting, Save all, and the project pages
+- [x] Result: the day's answers become proposed changes, and only saved ones reach the project page
+- [x] Unit: an answer from the AI in the wrong form is refused, and acceptance checks 5, 16 and 24
 - [ ] Live: on the private page, the owner taps once to allow the AI. One full day is sorted and saved. With the AI switched off, the text is still there and **Try again** works
 - [ ] Perf: sorting a day takes under 30 seconds, and the page shows that it is working
 
 ### T3. Is the sorting right?
 
-- [ ] Depends on: T2
-- [ ] Files: `trial/days.json`, `trial/sorting.js`
-- [ ] Change: 20 made-up days, each with the changes a careful person would make, written before the AI sees them. They include contradictions, an old blocker that is over, an empty field, an idea like a rejected one, and a day with nothing worth keeping
+- [x] Depends on: T2
+- [x] Files: `trial/days.json`, `trial/sorting.js`
+- [x] Change: 20 made-up days, each with the changes a careful person would make, written before the AI sees them. They include contradictions, an old blocker that is over, an empty field, an idea like a rejected one, and a day with nothing worth keeping
 - [ ] Result: one tap on **Run the test days** shows how many changes were right, wrong, missed or invented
-- [ ] Unit: the counting is right on a day with known mistakes
+- [x] Unit: the counting is right on a day with known mistakes
 - [ ] Live: all 20 days run on the private page. Fewer than 1 in 10 changes are wrong or missed, and none is invented
 - [ ] Perf: the time for each day is written down
 
