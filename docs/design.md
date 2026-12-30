@@ -23,19 +23,20 @@ People and projects in the pictures are made up. [index.html](pictures/index.htm
 | Screen | For | Reached from |
 |---|---|---|
 | Sign in | Letting only the team in | Opening Home Base |
-| [Home](pictures/5-home.png), also [dark](pictures/10-home-dark.png) | Which projects wait for today's answers, and what is going on | Menu |
+| [Home](pictures/6-home.png), also [dark](pictures/11-home-dark.png) | Which projects wait for today's answers, and what is going on | Menu |
 | Diary, on a [phone](pictures/1-diary-phone.png) and a [computer](pictures/2-entry.png) | One entry for each project, and earlier days | Menu, Home |
-| [What changes](pictures/3-diary.png) | Checking what the answers change for the team | The end of the diary |
+| [What changes](pictures/4-diary.png) | Checking what the answers change for the team | The end of the diary |
 | Projects | All projects with owner and status | Menu |
-| [Project](pictures/8-project.png) | Everything about one project | Projects, Home, search, a handover |
+| [Project](pictures/9-project.png) | Everything about one project | Projects, Home, search, a handover |
+| [Ideas and decisions](pictures/3-ideas.png) | The ideas of one project: open, accepted and rejected | The second tab of a project |
 | Knowledge | All notes, by kind | Menu |
-| [Note](pictures/6-note.png) | One piece of knowledge and how it grew | Knowledge, search, a project |
-| [Search results](pictures/9-knowledge.png) | Finding anything | The search field |
+| [Note](pictures/7-note.png) | One piece of knowledge and how it grew | Knowledge, search, a project |
+| [Search results](pictures/10-knowledge.png) | Finding anything | The search field |
 | Handovers | Current, coming and past handovers, and starting one | Menu |
-| [Handover](pictures/7-handover.png) | Taking over someone's work | Handovers, Home |
+| [Handover](pictures/8-handover.png) | Taking over someone's work | Handovers, Home |
 | Team | Who is on the team, who is away, and inviting people | Menu. On a phone, the picture on Home |
 
-[Three more phone screens](pictures/4-phones.png) show What changes, the small question and Handover. On a phone the menu is at the bottom.
+[Three more phone screens](pictures/5-phones.png) show What changes, the small question and Handover. On a phone the menu is at the bottom.
 
 ## Main flow
 
@@ -77,30 +78,40 @@ Every list shows its real layout while it loads. A failed load says so and has a
 | What is the progress? | Text | After Yes |
 | What are the next action items? | Text | Always |
 | What are our blockers today? | Text | Always |
-| Any decisions explored, and why? | Text | Always |
-| Any decisions finalized, and why? | Text | Always |
+| Ideas | One card for each open idea, and **Add a new idea** | Always |
 
 - An empty field shows yesterday's answer in gray, so that you see what a copy would bring. Gray text is not saved.
 - **Copy yesterday** puts yesterday's answer into the field, ready to edit. It adds to text that is already there and never replaces it. **Undo copy** takes it out.
 - When yesterday was skipped, the button offers the last answer and names its day, such as **Copy Fri 1 Jan**. Without an earlier answer there is no button.
 - A field left empty does not remove anything by itself. An old blocker is proposed as removed only when an answer shows that it is over.
-- An explored decision is kept as open. When it is finalized later, the same decision becomes final and keeps its reasons.
 - **Save and next** opens the next waiting project. On the last one it is **Save and finish**. Half-written answers are kept.
+
+**Diary, ideas.** Each open idea has a card with its name, the day it started and its last news.
+
+- **What is new today?** can stay empty. It has **Copy yesterday** like the other fields.
+- **Keep open** is chosen already, so an idea without news needs no tap. It comes back in the next entry, also after a skipped day.
+- **Accept** and **Reject** open two more questions, and both must be answered. **Why?** is text. **How was it decided?** offers Tried it out, Team agreed, Numbers and Someone decided. More than one can be chosen, and there is room for details.
+- **Add a new idea** asks for a name and a first thought. An idea can be added and closed on the same day, for a decision that was made at once.
+- When a new idea looks like one that was closed before, Home Base shows the old decision and its reason. The person can open that one again or go on.
+- The three ideas with the newest news are open on the screen. The others show only their name until you tap them.
 
 **Diary, what changes.** The changes from all projects are in one list. Each says Added, Changed or Removed, where it belongs, and the old and the new text. **Leave out** drops one change. Tapping the new text corrects it. When nothing is worth keeping, it says so, and the day is still saved in the diary. When sorting fails, the text is kept and **Try again** appears.
 
-**Diary, one small question.** Chosen in this order: a gap in a coming handover, something today's answers left open, a project skipped for 14 days in a row.
+**Diary, one small question.** Chosen in this order: a gap in a coming handover, something today's answers left open, an idea without news for 14 days, a project skipped for 14 days in a row.
 
-**Note.** Three kinds: how it is done, a decision, or a person. The right side shows each change with its date and writer. It never shows the diary text itself.
+**Note.** Two kinds: how it is done, or a person. A decision is a closed idea and has the page above. The right side shows each change with its date and writer. It never shows the diary text itself.
 
 **Project.** Shows where it stands, the next action item, blockers, decisions, notes, owner, milestones, action items and file links. **Edit** corrects any of it by hand. A new project needs only a name. It is in its owner's diary from that day.
+
+**Ideas and decisions.** Lists the open, accepted and rejected ideas of a project, newest first. Each opens with why and how it was decided, by whom and when, and the news of every day before that. The news of an idea is shared with the team once its writer saves it, like everything else under What changes. **Open it again** puts a closed idea back in the diary and keeps the old decision in its history. **Add an idea** works for anyone on the team, and the idea then appears in the project owner's diary.
 
 **Search results.** Buttons above the list narrow it to one kind.
 
 **Handover.** Each project has four parts: status, how it is done, decisions, and people.
 
 - Status is ready when it has a next action item and changed in the last 14 days.
-- Each other part is ready when it has one note, or when someone marked it "Nothing to add".
+- Decisions is ready when the project has at least one closed idea. The open ideas are listed on the handover, and the person who takes over finds them in their own diary from the first day.
+- Each other part is ready when it has one note. Someone can also mark any part "Nothing to add".
 - The ring counts ready parts. Each missing part becomes a question under **Ask while ... is here**.
 - **Ask in ...'s diary** puts those questions first in that person's diary. It sends no email.
 - **First two weeks** lists the dated action items in the 14 days after the handover starts.
@@ -126,3 +137,8 @@ Every list shows its real layout while it loads. A failed load says so and has a
 17. Every written answer can be copied from the last one with one tap and edited. A copy never replaces text that was typed.
 18. After No to "Any progress today?", the question about the progress is gone and the entry can be saved at once.
 19. One project can be answered on a phone in about a minute.
+20. A new idea appears in the next day's entry, and every day after that, until it is accepted or rejected.
+21. An idea cannot be closed without saying why and how it was decided. It is then listed under Accepted or Rejected with all its earlier news.
+22. A closed idea is gone from the next day's entry. After **Open it again** it is back.
+23. Skipping a project leaves its open ideas as they were.
+24. AI never accepts, rejects or renames an idea by itself.

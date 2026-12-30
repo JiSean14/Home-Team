@@ -28,18 +28,18 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
    - Any progress today? If yes, what is the progress?
    - What are the next action items?
    - What are our blockers today?
-   - Any decisions explored, and why?
-   - Any decisions finalized, and why?
+   - What is new with each open idea? Any new ideas?
 
    Every written answer can start as a copy of yesterday's, so that a small change takes a few words.
-2. **Sorting.** AI turns the answers into structured knowledge: project status, action items, blockers, decisions and how something is done.
-3. **Comparing.** It compares them with what the team already knows, and proposes what to add, change or remove. The writer sees the list and saves it with one tap.
-4. **One small question.** After the last project, at most one short question fills a gap that the daily questions do not cover, such as how something is done or whom to contact. It can be skipped.
-5. **Knowledge that grows.** Each note and project shows which days it came from. Every older version can be brought back.
-6. **Handover.** Choose who is leaving or away, from when, and who takes over. Home Base puts that person's projects, notes and links on one page, with what is missing as questions. Anyone on the team can start one, also when a colleague is suddenly away.
-7. **Search** finds projects, notes, file links and people in one place.
-8. **Files stay in SharePoint.** Home Base keeps the link and a line that says what the file is for.
-9. **Who sees what.** The diary is private to its writer. What the writer saves from it is for the whole team.
+2. **Ideas and decisions.** Each project keeps track of its ideas. An open idea comes back in the diary every day, with its last news, until someone accepts or rejects it. Closing it asks why, and how it was decided. The project then lists its accepted and rejected ideas as its decisions.
+3. **Sorting.** AI turns the answers into structured knowledge: project status, action items, blockers, ideas and how something is done. It never closes an idea. Only a person does.
+4. **Comparing.** It compares them with what the team already knows, and proposes what to add, change or remove. The writer sees the list and saves it with one tap.
+5. **One small question.** After the last project, at most one short question fills a gap that the daily questions do not cover, such as how something is done or whom to contact. It can be skipped.
+6. **Knowledge that grows.** Each note and project shows which days it came from. Every older version can be brought back.
+7. **Handover.** Choose who is leaving or away, from when, and who takes over. Home Base puts that person's projects, notes and links on one page, with what is missing as questions. Anyone on the team can start one, also when a colleague is suddenly away.
+8. **Search** finds projects, notes, file links and people in one place.
+9. **Files stay in SharePoint.** Home Base keeps the link and a line that says what the file is for.
+10. **Who sees what.** The diary is private to its writer. What the writer saves from it is for the whole team.
 
 ## Left out for now
 
@@ -56,6 +56,7 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
 ## How we will know it works
 
 - **People keep writing.** After a month, each person finishes the diary on most work days. It takes about a minute for each project they answer. Few projects are skipped every day.
+- **Ideas get closed.** Most ideas are accepted or rejected within a month, and each closed one says why and how.
 - **The sorting is right.** Writers leave out or correct fewer than 1 in 10 proposed changes.
 - **A real handover works without the old Excel file.** We count the questions the person who takes over still had to ask.
 
