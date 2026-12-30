@@ -18,39 +18,44 @@ What is being built, for whom, and what is left out. One page. **Draft: waits fo
 
 When someone on the team leaves or is away for long, two things hurt. What they knew was only in their head, and the files they used are hard to find in SharePoint. We know this from the owner. No other team member has been asked yet.
 
-A handover written in the last week comes too late, and an Excel file does not show what it leaves out. So Home Base collects a little all the time, and shows what is still missing while the person can still be asked.
+A handover written in the last week comes too late, and a long form does not get filled in. So Home Base asks for a few rough points at the end of each work day, like a diary, and builds the team's knowledge from them.
 
 ## The smallest useful version
 
-For one team of 2 to 5 people. It does one thing well: the handover.
+For one team of 2 to 5 people. The diary fills it, and the handover is what it is for.
 
-1. **Projects.** Each has a name, a description, an owner, key milestones, a current status, a next step, action items and links to files. An update should take about a minute.
-2. **Notes.** Three kinds: how something is done, a decision and its reason, and a person to contact. Each note has a short form of its own.
-3. **Files stay in SharePoint.** Home Base keeps the link and a line that says what the file is for.
-4. **Search** finds projects, notes, file links and people in one place.
-5. **Handover.** Choose who is leaving or away, from when, and who takes over. Home Base puts that person's projects, notes and links on one page. It lists what is missing as questions to ask.
-6. **Sudden absence.** Anyone on the team can start a handover for a colleague, because it uses what is already there.
-7. **Who sees what.** The team sees everything, except drafts that a person has not shared yet.
+1. **Diary.** One empty box at the end of the day. A few rough points are enough, in any order, and nobody has to choose a project or a category.
+2. **Sorting.** AI turns the points into structured knowledge: project status, next steps, how something is done, decisions and people to contact.
+3. **Comparing.** It compares them with what the team already knows, and proposes what to add, change or remove. The writer sees the list and saves it with one tap.
+4. **One small question.** After saving, at most one short question fills a gap. It can be skipped.
+5. **Knowledge that grows.** Each note and project shows which days it came from. Every older version can be brought back.
+6. **Handover.** Choose who is leaving or away, from when, and who takes over. Home Base puts that person's projects, notes and links on one page, with what is missing as questions. Anyone on the team can start one, also when a colleague is suddenly away.
+7. **Search** finds projects, notes, file links and people in one place.
+8. **Files stay in SharePoint.** Home Base keeps the link and a line that says what the file is for.
+9. **Who sees what.** The diary is private to its writer. What the writer saves from it is for the whole team.
 
 ## Left out for now
 
 | Left out | Why |
 |---|---|
-| Import from Excel | A small team can type in its projects once |
+| Long forms for projects and notes | They ask for too much at once. A page can still be corrected by hand |
+| Asking the AI questions about the knowledge | Search comes first |
+| Import from Excel | The diary builds the knowledge up, and a small team can name its projects once |
 | Uploading files | There would be two versions, and company files outside SharePoint |
-| AI that writes or answers | It costs money for each use and sends work text to another company |
 | Several teams, or projects only some people may see | Not needed for 2 to 5 people |
-| Email and phone notifications | Reminders appear on the Home page first |
+| Email and phone notifications | See the open question about the daily reminder |
 | Chat, comments, time tracking and task boards | They do not make a handover better |
 
 ## How we will know it works
 
-- **A real handover works without the old Excel file.** The person who takes over finds what they need in the first two weeks, and we count the questions they still had to ask.
-- **It stays up to date.** After a month, most open projects were updated in the last 14 days.
+- **People keep writing.** After a month, each person writes on most work days, and it takes under two minutes.
+- **The sorting is right.** Writers leave out or correct fewer than 1 in 10 proposed changes.
+- **A real handover works without the old Excel file.** We count the questions the person who takes over still had to ask.
 
 ## Open questions
 
-- **May the team's work information be kept outside the company's own systems, and on which accounts?** The company has not been asked yet. Until it says yes, only made-up information goes in. A no could change how Home Base is built.
+- **May the team's work information be kept outside the company's own systems, and may diary text be sent to an AI company to be sorted?** The company has not been asked yet. Until it says yes, only made-up information goes in. A no to the AI part would take away the heart of this version.
+- **Which AI service, and what may it cost each month?** Each diary entry costs money. The price is worked out before the owner approves any spending.
 - **How do people sign in?** With the company's Microsoft account, or with an invitation by email. The first needs the company's IT team.
-- **What happens to private drafts when someone leaves for good?** In this draft the handover shows how many there are, and only their writer can open or share them.
+- **Does a daily habit need a reminder outside Home Base,** such as an email or a phone notification at the end of the day?
 - Is the name free? Check the web and a trademark register by hand.

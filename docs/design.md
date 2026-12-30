@@ -23,71 +23,83 @@ People and projects in the pictures are made up. [index.html](pictures/index.htm
 | Screen | For | Reached from |
 |---|---|---|
 | Sign in | Letting only the team in | Opening Home Base |
-| [Home](pictures/1-home.png), also [dark](pictures/7-home-dark.png) | What needs you today | Menu |
+| [Home](pictures/4-home.png), also [dark](pictures/9-home-dark.png) | Today's diary box, and what is going on | Menu |
+| Diary, on a [phone](pictures/1-diary-phone.png) and a [computer](pictures/2-diary.png) | Writing the day, checking what changes, and earlier days | Menu, Home |
 | Projects | All projects with owner and status | Menu |
-| [Project](pictures/3-project.png) | Everything about one project | Projects, Home, search, a handover |
-| Update | A short project update | Home, Project |
+| [Project](pictures/6-project.png) | Everything about one project | Projects, Home, search, a handover |
 | Knowledge | All notes, by kind | Menu |
-| [Search results](pictures/5-knowledge.png) | Finding anything | The search field |
-| [Write a note](pictures/4-note.png) | Adding or changing a note | The black button on every page |
+| [Note](pictures/3-note.png) | One piece of knowledge and how it grew | Knowledge, search, a project |
+| [Search results](pictures/7-knowledge.png) | Finding anything | The search field |
 | Handovers | Current, coming and past handovers, and starting one | Menu |
-| [Handover](pictures/2-handover.png) | Taking over someone's work | Handovers, Home |
-| Team | Who is on the team, who is away, and inviting people | Menu |
+| [Handover](pictures/5-handover.png) | Taking over someone's work | Handovers, Home |
+| Team | Who is on the team, who is away, and inviting people | Menu. On a phone, the picture on Home |
 
-[Three phone screens](pictures/6-phones.png) show Home, Update and Handover. On a phone the menu is at the bottom.
+[Two more phone screens](pictures/8-phones.png) show Home and Handover. On a phone the menu is at the bottom.
 
 ## Main flow
 
-1. A person adds their projects, and writes notes as they work.
-2. Home shows them each project that has had no update for 14 days. They update it.
-3. Someone will be away. They, or a colleague, start a handover with the dates and the person who takes over.
-4. The handover shows what is missing. The person who is leaving fills it in, or answers the questions.
-5. On the first day away, the colleague who takes over becomes the owner of the projects.
-6. When the person comes back, Home Base asks whether they take their projects back.
+1. At the end of the day a person writes a few rough points and presses **Done for today**.
+2. Home Base sorts them, compares them with what is there, and shows what it would add, change or remove.
+3. The person leaves out what is wrong and saves the rest with one tap.
+4. Home Base may ask one small question. Answering takes a few words, and **Skip** is always there.
+5. Someone will be away. They, or a colleague, start a handover with the dates and the person who takes over.
+6. The missing parts become the small questions in that person's diary, until they leave.
+7. On the first day away, the colleague who takes over becomes the owner of the projects.
+8. When the person comes back, Home Base asks whether they take their projects back.
 
 ## Rules that hold everywhere
 
-- **Who sees what.** Everyone on the team can read and change everything that is shared. A draft can be seen only by its writer, also in search. A handover shows only how many drafts there are.
+- **Nothing changes before the writer saves.** Unsaved changes wait in the diary and are offered again the next day.
+- **Who sees what.** Colleagues cannot see a diary, also not in search or a handover. Projects and notes can be read and changed by the whole team.
+- **Nothing invented.** A proposed change holds only what the writer wrote or what was there already. When the text is unclear, Home Base asks or leaves it out.
+- **Colleagues' knowledge.** A change to something a colleague wrote names that colleague in the list. The colleague sees it on Home.
+- **Everything can be undone.** Older versions stay, and removed knowledge can be brought back.
 - **Status** is On track, At risk, Stuck or Done. It is always a word, never only a color.
-- **Deleting** asks first. Deleted projects and notes can be brought back for 30 days.
-- **Someone who leaves** can no longer sign in. Their shared notes stay, with their name.
-- **Without a connection** nothing is saved. The page says so and keeps the typed text.
-- **Two people change the same thing.** The second one sees that it changed and chooses. Nothing is overwritten silently.
+- **Someone who leaves** can no longer sign in. Their projects and notes stay, with their name. Their diary is deleted 30 days later.
+- **Without a connection** the typed text is kept on the device, and the page says so.
+- **Two people change the same thing.** The second one sees both versions and chooses.
 
 ## Each screen
 
 Every list shows its real layout while it loads. A failed load says so and has a **Try again** button.
 
-**Home.** Shows your projects, the next handover, new notes and the team. The project that needs an update has the strong button. When empty, it asks you to add your first project.
+**Home.** Opens with the diary box. Below it are your projects, the next handover, new notes and the team. After you save, the box shows that today is done, and you can still add more.
 
-**Project.** Shows where it stands, the next step, what is stuck, notes, owner, milestones, action items and file links. **Update** opens the short form.
+**Diary, writing.** One box and one button. There are no fields to choose from. A missed day is not shown as a failure, and an entry can be for an earlier day.
 
-**Update.** Asks for the status, what is stuck, the next step with a date, and any milestone that was reached. The last answers are filled in already. **What is stuck?** appears only for At risk and Stuck.
+**Diary, what changes.** Each change says Added, Changed or Removed, where it belongs, and the old and the new text. **Leave out** drops one change. Tapping the new text corrects it. When nothing is worth keeping, it says so, and the day is still saved in the diary. When sorting fails, the text is kept and **Try again** appears.
 
-**Write a note.** You first choose the kind, and the form changes with it. How it is done asks for steps and what usually goes wrong. Decision asks what, when and why. Person asks who, how to reach them and for what. A new note goes to the team unless you choose a draft.
+**Diary, one small question.** Chosen in this order: a gap in a coming handover, something today's text left open, a project not mentioned for 14 days.
 
-**Search results.** Buttons above the list narrow it to one kind. When nothing is found, it offers to write a note.
+**Note.** Three kinds: how it is done, a decision, or a person. The right side shows each change with its date and writer. It never shows the diary text itself.
+
+**Project.** Shows where it stands, the next step, what is stuck, notes, owner, milestones, action items and file links. **Edit** corrects any of it by hand. A new project needs only a name, and the diary can start one as well.
+
+**Search results.** Buttons above the list narrow it to one kind.
 
 **Handover.** Each project has four parts: status, how it is done, decisions, and people.
 
-- Status is ready when it has a next step and was updated in the last 14 days.
-- Each other part is ready when it has one shared note, or when someone marked it "Nothing to add".
+- Status is ready when it has a next step and changed in the last 14 days.
+- Each other part is ready when it has one note, or when someone marked it "Nothing to add".
 - The ring counts ready parts. Each missing part becomes a question under **Ask while ... is here**.
+- **Ask in ...'s diary** puts those questions first in that person's diary. It sends no email.
 - **First two weeks** lists the dated next steps and action items in the 14 days after the handover starts.
-- **Remind** puts the missing parts on that person's Home page. It sends no email.
 
 ## Acceptance checks
 
 1. Someone who is not on the team cannot open any page or read any information.
-2. A person adds a project with all its fields, and a colleague sees it.
-3. A project without an update for 14 days appears on its owner's Home page as needing one.
-4. An update can be saved on a phone in about a minute.
-5. Each kind of note can be written, shared, found through search and opened.
-6. A draft is not visible to a colleague in any list, search result or handover.
-7. A file link shows its description and opens the file in SharePoint.
-8. A handover shows all projects and shared notes of the person, and the right number of missing parts.
-9. Adding a missing note takes its question off the handover.
-10. A colleague can start a handover for someone who is suddenly away.
-11. On the first day away, the projects change owner.
-12. All pages work in light and dark, on an Android phone, an iPhone and a Windows laptop, and with the largest text.
-13. When the connection drops while someone types, their text is still there.
+2. A person writes three rough points on a phone and saves the result in under two minutes, without choosing a project or a category.
+3. Points about an existing project change that project. They do not make a second one.
+4. When new text contradicts existing knowledge, the old text is proposed as changed or removed, and both versions are shown.
+5. Nothing appears for colleagues before the writer saves, and a change that was left out never appears.
+6. No proposed change holds a fact that is in neither the diary text nor the existing knowledge.
+7. An older version of a note and a removed piece of knowledge can be brought back.
+8. A diary is not visible to a colleague in any list, search result, note or handover.
+9. At most one question is asked each day, and it can be skipped.
+10. A handover shows all projects and notes of the person, and the right number of missing parts.
+11. Answering a question in the diary takes it off the handover.
+12. A colleague can start a handover for someone who is suddenly away.
+13. On the first day away, the projects change owner.
+14. A file link shows its description and opens the file in SharePoint.
+15. All pages work in light and dark, on an Android phone, an iPhone and a Windows laptop, and with the largest text.
+16. When the connection or the sorting fails, the typed text is still there.
