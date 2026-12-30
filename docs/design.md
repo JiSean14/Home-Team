@@ -12,6 +12,7 @@ Taken from a dashboard picture the owner chose. It is someone else's design, so 
 - **Type:** Figtree, a rounded, geometric sans serif with an open license. Large, bold greeting, small gray details.
 - **Layout on a computer:** a slim blue menu with icons on the left, search at the top, and cards of different sizes in a grid.
 - **Size on a phone:** a tenth smaller than on a computer, with tighter cards. Buttons still have a tap area of 44 pixels.
+- **Icons:** blue on a small white square, one for each project and one for progress, ideas and decisions. On a white card the square has a thin pale blue outline.
 - **Progress:** thin bars and rings with the percentage beside them, and small colored labels.
 - **Pictures:** a few simple line drawings with blue accents.
 

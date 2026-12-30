@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
 <style>
-:root{color-scheme:light;--page:#F2F6FC;--card:#fff;--ink:#14202F;--gray:#54617A;--pri:#1A5FD0;--nav:#1A5FD0;--pri2:#DEE9FB;--soft:#E6ECF5;--btn:#1A5FD0;--on-btn:#fff;--nav-on:#154DAA;--sh:0 6px 24px rgba(28,62,120,.07);--g:#DDF4E6;--gt:#12633A;--r:#FDE3E3;--rt:#A31D2B;--a:#FCEBCF;--at:#7A4A00}
-:root[data-theme=dark]{color-scheme:dark;--page:#0F151E;--card:#1A2230;--ink:#F1F5FB;--gray:#AAB6C8;--pri:#82B1FF;--nav:#151D29;--pri2:#233B62;--soft:#2A3546;--btn:#2D6BDB;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0F151E;--card:#1A2230;--ink:#F1F5FB;--gray:#AAB6C8;--pri:#82B1FF;--nav:#151D29;--pri2:#233B62;--soft:#2A3546;--btn:#2D6BDB;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85}}
+:root{color-scheme:light;--page:#F2F6FC;--card:#fff;--ink:#14202F;--gray:#54617A;--pri:#1A5FD0;--nav:#1A5FD0;--pri2:#DEE9FB;--soft:#E6ECF5;--btn:#1A5FD0;--on-btn:#fff;--nav-on:#154DAA;--sh:0 6px 24px rgba(28,62,120,.07);--g:#DDF4E6;--gt:#12633A;--r:#FDE3E3;--rt:#A31D2B;--a:#FCEBCF;--at:#7A4A00;--tl:#CFDCEF}
+:root[data-theme=dark]{color-scheme:dark;--page:#0F151E;--card:#1A2230;--ink:#F1F5FB;--gray:#AAB6C8;--pri:#82B1FF;--nav:#151D29;--pri2:#233B62;--soft:#2A3546;--btn:#2D6BDB;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85;--tl:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#0F151E;--card:#1A2230;--ink:#F1F5FB;--gray:#AAB6C8;--pri:#82B1FF;--nav:#151D29;--pri2:#233B62;--soft:#2A3546;--btn:#2D6BDB;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85;--tl:transparent}}
 *{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
 body{font:.9375rem/1.45 Figtree,"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink);display:flex;min-height:100vh;overflow-wrap:break-word}
@@ -41,6 +41,7 @@ p{font-size:1rem;margin-top:6px}b{font-weight:650}
 .grid{display:grid;gap:20px;align-items:start}.stack{display:grid;gap:20px}
 .two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.di{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.tk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
 .card{background:var(--card);border-radius:26px;padding:22px 24px;box-shadow:var(--sh)}
+.tile{width:38px;height:38px;border-radius:12px;background:#fff;color:#1A5FD0;box-shadow:inset 0 0 0 1.5px var(--tl);display:grid;place-items:center;flex:none}.tile.small{width:28px;height:28px;border-radius:9px}.who{display:flex;align-items:center;gap:11px}.qt{display:flex;align-items:center;gap:9px}
 .row{display:flex;align-items:center;gap:14px;padding:9px 0;width:100%}.gr{flex:1}
 .sd{padding:11px 14px;margin:0 -14px;border-radius:15px;width:calc(100% + 28px)}button.sd:hover,.sel{background:var(--page)}
 .lab{font-size:.8125rem;font-weight:650;border-radius:10px;padding:4px 10px;display:inline-flex;gap:5px;align-items:center;letter-spacing:0;white-space:nowrap;flex:none;background:var(--soft);color:var(--ink);line-height:1.45}
@@ -98,7 +99,6 @@ button.new:hover{box-shadow:inset 0 0 0 1.5px var(--gt)}textarea.new,select.new{
 .dec{background:var(--g);border-radius:18px;padding:16px 18px;color:var(--gt)}.dec p{color:var(--ink);margin:2px 0 10px}.dec small{color:inherit}
 .dec.no{background:var(--r);color:var(--rt)}.dec.idp{background:var(--pri2);color:var(--ink)}.dec.idp small{color:var(--gray)}
 .gw{padding:10px 0 12px}.gw .sm{margin:2px 0 5px}.qa{margin-top:12px}.qa p{color:var(--ink);white-space:pre-wrap;margin-top:1px}
-.ic{width:42px;height:42px;border-radius:14px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
 .only-phone{display:none}.dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:16px}.dh .h3{flex:1 1 6em}
 
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.num{background:var(--page);border-radius:18px;padding:14px 16px}.num strong{display:block;font-size:1.625rem;font-weight:750;letter-spacing:-.6px;line-height:1.2}
@@ -542,6 +542,12 @@ const ICON = {
   right: '<path d="m9 18 6-6-6-6"/>',
   left: '<path d="m15 18-6-6 6-6"/>',
   arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/>',
+  box: '<path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z"/>',
+  card: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 14h2"/>',
+  trend: '<path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/>',
+  bulb: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  scale: '<path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/>',
   folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/>',
 };
 function icon(name, size = 18) {
@@ -549,6 +555,9 @@ function icon(name, size = 18) {
   box.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
   return box.content.firstChild;
 }
+const PROJECT_ICON = { 'store-app': 'phone', 'returns-page': 'box', 'loyalty-cards': 'card' };
+const tile = (name, size = 19) => h(`span.tile${size < 19 ? '.small' : ''}`, null, icon(name, size));
+const projectTile = (p) => tile(PROJECT_ICON[p.id] ?? 'folder');
 /** h('p.sm', { id: 'x', onclick }, 'text', node). Text always goes in as text. */
 function h(tag, props, ...kids) {
   const [name, ...classes] = tag.split('.');
@@ -657,7 +666,7 @@ function projectCard(p) {
   if (entry.state === 'waiting') {
     const sub = L.isBlank(entry) ? (last ? `Answered ${L.sayDay(last, dayNow())}` : 'Not answered before') : 'Started today, not finished';
     return h('div.card.pc', null, h('div.in1', null,
-      h('div.gr', null, h('b', null, p.name), h('small', null, sub)),
+      h('div.gr.who', null, projectTile(p), h('div', null, h('b', null, p.name), h('small', null, sub))),
       h('div.two2', null,
         button('btn.ghost', { id: `skip-${p.id}`, 'aria-label': `Skip ${p.name}`, onclick: () => { stopSort(); setDay(L.skipProject(dayDoc(), p.id)); render(); $(`after-${p.id}`)?.focus({ preventScroll: true }); } }, 'Skip'),
         button('btn', { id: `answer-${p.id}`, 'aria-label': `Answer ${p.name}`, onclick: () => go(`answer-${p.id}`) }, 'Answer'))));
@@ -666,7 +675,7 @@ function projectCard(p) {
     ? ['Answer after all', () => { stopSort(); setDay(L.undoSkip(dayDoc(), p.id)); go(`answer-${p.id}`); }]
     : ['Change the answers', () => go(`answer-${p.id}`)];
   return h('div.card.pc.dn', null, h('div.in1', null,
-    h('div.gr', null, h('b', null, p.name), !isSaved() && h('div', null, button('cp', { id: `after-${p.id}`, 'aria-label': `${after[0]}, ${p.name}`, onclick: after[1] }, after[0]))),
+    h('div.gr.who', null, projectTile(p), h('div', null, h('b', null, p.name), !isSaved() && h('div', null, button('cp', { id: `after-${p.id}`, 'aria-label': `${after[0]}, ${p.name}`, onclick: after[1] }, after[0])))),
     label(...STATE[entry.state])));
 }
 
@@ -746,7 +755,7 @@ const VIEWS = {
   projects: () => [
     h('div.top', null, head('Projects'), h('p', null, 'What the team knows, from everything you saved.')),
     h('div.card', null, S.knowledge.projects.map((p) => button('row.sd', { id: `open-${p.id}`, onclick: () => go(`project-${p.id}`) },
-      h('span.ic.only-desk', { style: 'display:grid' }, icon('folder', 20)), h('span.gr', null, h('b', null, p.name), h('small', null, p.now)), label(p.status, STATUS[p.status]), icon('right')))),
+      projectTile(p), h('span.gr', null, h('b', null, p.name), h('small', null, p.now)), label(p.status, STATUS[p.status]), icon('right')))),
   ],
 
   project(pid) {
@@ -755,7 +764,7 @@ const VIEWS = {
     const chip = (key, text) => button('chip', { id: `tab-${key}`, 'aria-pressed': String(tab === key), onclick: () => { ui.tab[pid] = key; delete ui.sel[pid]; render(); } }, text);
     return [
       h('div.top', null, button('cp.crumb', { id: 'to-projects', onclick: () => go('projects') }, 'Projects'),
-        head(p.name, label(p.status, STATUS[p.status])),
+        head(projectTile(p), p.name, label(p.status, STATUS[p.status])),
         h('div.chips', null, chip('overview', 'Overview'), chip('ideas', `Ideas ${p.ideas.length}`), chip('decisions', `Decisions ${p.decisions.length}`))),
       { overview: overviewTab, ideas: ideasTab, decisions: decisionsTab }[tab](p),
     ];
@@ -806,9 +815,9 @@ function field({ id, text, value, onInput, last, small = false, hideLabel = fals
   return h('div.q1', null, h(hideLabel ? 'div.sr' : 'div.qh', null, h('label', { htmlFor: id, id: `${id}-l` }, h('b', null, text)), copy), area);
 }
 const pressed = (on) => ({ 'aria-pressed': String(on) });
-function yesNo({ id, text, value, onPick }) {
+function yesNo({ id, sign, text, value, onPick }) {
   const pick = (v) => () => { onPick(v); render(); };
-  return h('div.q1', null, h('div.qh', null, h('b', { id: `${id}-l` }, text)),
+  return h('div.q1', null, h('div.qh', null, h('span.qt', null, tile(sign, 16), h('b', { id: `${id}-l` }, text))),
     h('div.yn', { role: 'group', 'aria-labelledby': `${id}-l` },
       button('y', { id, ...pressed(value === true), onclick: pick(true) }, icon('check', 15), 'Yes'),
       button('n', { id: `${id}-no`, ...pressed(value === false), onclick: pick(false) }, icon('check', 15), 'No')));
@@ -857,17 +866,17 @@ function page1(p, entry, ideas) {
   return h('div.card.entry', null,
     entryHead(p, { crumb: ideas.length ? 'Page 1 of 2' : '', title: p.name, act: skip, onBack: () => go('diary') }),
     h('div.blk', null,
-      yesNo({ id: 'progress', text: L.Q.progress, value: entry.progress, onPick: (v) => set({ progress: v }) }),
+      yesNo({ id: 'progress', sign: 'trend', text: L.Q.progress, value: entry.progress, onPick: (v) => set({ progress: v }) }),
       entry.progress && text('progressText'),
       h('div.q2', null, text('actions'), text('blockers'))),
     h('div.q2.nwrap', null,
-      h('div.blk', null, yesNo({ id: 'hasIdeas', text: L.Q.hasIdeas, value: entry.hasIdeas, onPick: yes('hasIdeas', 'newIdeas', newIdea) }),
+      h('div.blk', null, yesNo({ id: 'hasIdeas', sign: 'bulb', text: L.Q.hasIdeas, value: entry.hasIdeas, onPick: yes('hasIdeas', 'newIdeas', newIdea) }),
         items('newIdeas', 'hasIdeas', newIdea, 'Add another idea', (x) => [
           field({ id: `idea-${x.id}-name`, text: L.Q.ideaName, value: x.name, small: true, onInput: (v) => setItem('newIdeas', x.id, () => ({ name: v })) }),
           field({ id: `idea-${x.id}-why`, text: L.Q.ideaWhy, value: x.why, small: true, onInput: (v) => setItem('newIdeas', x.id, () => ({ why: v })) }),
           h('small', null, 'From tomorrow it is on page 2, until it is accepted or rejected.'),
         ])),
-      h('div.blk', null, yesNo({ id: 'hasDecisions', text: L.Q.hasDecisions, value: entry.hasDecisions, onPick: yes('hasDecisions', 'newDecisions', newDecision) }),
+      h('div.blk', null, yesNo({ id: 'hasDecisions', sign: 'scale', text: L.Q.hasDecisions, value: entry.hasDecisions, onPick: yes('hasDecisions', 'newDecisions', newDecision) }),
         items('newDecisions', 'hasDecisions', newDecision, 'Add another decision', (x) => [
           field({ id: `dec-${x.id}-name`, text: L.Q.decisionName, value: x.name, small: true, onInput: (v) => setItem('newDecisions', x.id, () => ({ name: v })) }),
           field({ id: `dec-${x.id}-why`, text: L.Q.why, value: x.why, small: true, onInput: (v) => setItem('newDecisions', x.id, () => ({ why: v })) }),
@@ -887,14 +896,14 @@ function page2(p, entry, ideas) {
     const news = idea.news.at(-1);
     const about = h('div.gr', null, h('b.it', null, idea.name), h('small', null, `Open since ${L.shortDate(idea.since)}. ${news ? `Last news: ${news.text}` : 'No news yet.'}`));
     if (o.choice === null) {
-      return h('div.idea', null, h('div.uh', null, about), h('div.two2', null,
+      return h('div.idea', null, h('div.uh', null, tile('bulb', 16), about), h('div.two2', null,
         button('btn.ghost', { id: `${id}-choice`, 'aria-label': `Skip ${idea.name}`, onclick: pick({ choice: 'skip' }, `${id}-after`) }, 'Skip'),
         button('btn', { id: `${id}-update`, 'aria-label': `Update ${idea.name}`, onclick: pick({ choice: 'update' }, `${id}-news`) }, 'Update')));
     }
-    if (o.choice === 'skip') return h('div.idea', null, h('div.uh', null, about, label('Skipped')), button('cp', { id: `${id}-after`, 'aria-label': `Update after all, ${idea.name}`, onclick: pick({ choice: 'update' }, `${id}-news`) }, 'Update after all'));
+    if (o.choice === 'skip') return h('div.idea', null, h('div.uh', null, tile('bulb', 16), about, label('Skipped')), button('cp', { id: `${id}-after`, 'aria-label': `Update after all, ${idea.name}`, onclick: pick({ choice: 'update' }, `${id}-news`) }, 'Update after all'));
     const outcome = (key, text, cls) => button(cls, { id: key === 'open' ? `${id}-outcome` : `${id}-${key}`, ...pressed(o.outcome === key), onclick: pick({ outcome: key }) }, text);
     const closes = o.outcome === 'accept' || o.outcome === 'reject';
-    return h('div.idea', null, h('div.uh', null, about, button('cp', { id: `${id}-skip`, 'aria-label': `Skip ${idea.name}`, onclick: pick({ choice: 'skip' }, `${id}-after`) }, 'Skip')),
+    return h('div.idea', null, h('div.uh', null, tile('bulb', 16), about, button('cp', { id: `${id}-skip`, 'aria-label': `Skip ${idea.name}`, onclick: pick({ choice: 'skip' }, `${id}-after`) }, 'Skip')),
       field({ id: `${id}-news`, text: L.Q.news, value: o.news, small: true, last: L.lastAnswer(allDays(), p.id, dayNow(), L.readNews(idea.id)), onInput: (v) => set({ news: v }) }),
       h('div.sg', { role: 'group', 'aria-label': `What happens to ${idea.name}?` }, outcome('open', 'Keep open', 'k'), outcome('accept', 'Accept', 's1'), outcome('reject', 'Reject', 's2')),
       closes && [
