@@ -1,6 +1,4 @@
-# {{PROJECT_NAME}}
-
-If the title above still has curly brackets, this is a fresh copy. When the owner types `setup`, run [setup/questionnaire.md](setup/questionnaire.md) before anything else.
+# Home Base
 
 ## How work is done: pstack
 

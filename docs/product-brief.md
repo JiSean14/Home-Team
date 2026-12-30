@@ -2,16 +2,16 @@
 
 What is being built, for whom, and what is left out. One page. `setup` fills in the first part.
 
-- **Name:** {{PROJECT_NAME}}
-- **What it does:** {{ONE_LINER}}
-- **Who it is for, and what they use today:** {{AUDIENCE}}
-- **Kind of product:** {{PRODUCT_KIND}}
-- **Business model:** {{BUSINESS_MODEL}}
-- **Accounts, server, sync:** {{BACKEND_NEEDS}}
-- **Look:** {{LOOK}}
-- **Where it is run from, and the first countries:** {{COUNTRIES}}
-- **Accounts that exist already:** {{ACCOUNTS}}
-- **Devices to test on:** {{DEVICES}}
+- **Name:** Home Base
+- **What it does:** A second brain for a team. It holds what each member knows and the projects they are running, and gives key information and project status when someone leaves or is away for long.
+- **Who it is for, and what they use today:** The owner's own product team at work. Today they keep information in SharePoint folders, and track and hand over projects in Excel files.
+- **Kind of product:** A web app, used in a browser on a computer and installable on a phone from the browser, like Excalidraw. Not a store app.
+- **Business model:** None. It is an internal tool.
+- **Accounts, server, sync:** Yes, accounts and a server, so that it works from any device.
+- **Look:** Not chosen yet. The owner asked for similar products to explore first.
+- **Where it is run from, and the first countries:** Malaysia. It must be reachable at any time, from any device.
+- **Accounts that exist already:** GitHub, Vercel and Expo.
+- **Devices to test on:** An Android phone, an iPhone and a Windows laptop.
 - **Permanent IDs and web address:** Not chosen yet. Ask the owner. Nothing can be released without them.
 
 ## The problem
@@ -33,3 +33,4 @@ _One or two things we can see or count._
 ## Open questions
 
 - Is the name free? Check the web, the stores and a trademark register by hand.
+- May the team's work information be kept outside the company's own systems, and on which accounts? Ask the company before any real information goes in.
