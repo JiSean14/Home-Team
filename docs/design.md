@@ -7,12 +7,13 @@ What each screen does and how it looks today. If the product differs from this p
 Taken from a dashboard picture the owner chose. It is someone else's design, so it guides the feel and is not copied or kept here. The pictures below are drawn from that feel.
 
 - **Feel:** calm, roomy and friendly. A greeting by name opens the first page.
-- **Colors:** white cards on a very pale lavender page. One strong violet-blue for the menu, main buttons and whatever is selected. Near-black for text and the most important button. Green and red only for status. Light and dark versions.
+- **Colors:** white cards on a very pale blue page. One strong blue for the menu, main buttons and whatever is selected. Near-black for text and the most important button. Green and red only for status. Light and dark versions.
 - **Shape:** large rounded corners, soft shadows, almost no lines.
 - **Type:** Figtree, a rounded, geometric sans serif with an open license. Large, bold greeting, small gray details.
-- **Layout on a computer:** a slim violet menu with icons on the left, search at the top, and cards of different sizes in a grid.
+- **Layout on a computer:** a slim blue menu with icons on the left, search at the top, and cards of different sizes in a grid.
+- **Size on a phone:** a tenth smaller than on a computer, with tighter cards. Buttons still have a tap area of 44 pixels.
 - **Progress:** thin bars and rings with the percentage beside them, and small colored labels.
-- **Pictures:** a few simple line drawings with violet accents.
+- **Pictures:** a few simple line drawings with blue accents.
 
 Different from the picture: small gray text must be dark enough to read, every menu icon needs a name, and phones need a layout of their own.
 
