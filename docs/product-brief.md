@@ -28,10 +28,12 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
    - Any progress today? If yes, what is the progress?
    - What are the next action items?
    - What are our blockers today?
-   - What is new with each open idea? Any new ideas?
+   - Any new ideas or decisions today, and why?
+
+   A second page then shows each idea that is still open. You update it or press **Skip**.
 
    Every written answer can start as a copy of yesterday's, so that a small change takes a few words.
-2. **Ideas and decisions.** Each project keeps track of its ideas. An open idea comes back in the diary every day, with its last news, until someone accepts or rejects it. Closing it asks why, and how it was decided. The project then lists its accepted and rejected ideas as its decisions.
+2. **Ideas and decisions.** An open idea comes back on the second page every day, with its last news, until someone accepts or rejects it. Closing it asks why, and how it was decided. The project page lists its open, accepted and rejected ideas. The closed ones are its decisions.
 3. **Sorting.** AI turns the answers into structured knowledge: project status, action items, blockers, ideas and how something is done. It never closes an idea. Only a person does.
 4. **Comparing.** It compares them with what the team already knows, and proposes what to add, change or remove. The writer sees the list and saves it with one tap.
 5. **One small question.** After the last project, at most one short question fills a gap that the daily questions do not cover, such as how something is done or whom to contact. It can be skipped.
