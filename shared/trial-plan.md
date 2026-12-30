@@ -1,12 +1,13 @@
 # Trial of the daily form
 
-A small working copy of the diary for the owner to use for five work days, with made-up projects only. It shows whether the form is quick enough and whether AI sorts the answers well, before the real product is built. **Building starts when the owner says yes.**
+A small working copy of the diary for the owner to use for five work days, with made-up projects only. It shows whether the form is quick enough and whether AI sorts the answers well, before the real product is built. The owner approved building it on 30 December 2026.
 
 ## What the trial has
 
 - Three made-up projects, already filled with some knowledge, open ideas and decisions.
 - Page 1 and page 2 of the daily entry as in the [design](../docs/design.md), with **Skip** and **Copy yesterday**.
-- Real AI sorting, the **What changes** list, and **Save all**.
+- Real AI sorting with Claude Haiku 5.5, the **What changes** list, and **Save all**. The test days run on Claude Sonnet 5.6 as well, to compare.
+- What the owner writes about ideas and decisions is kept word for word. AI only points out a new idea that looks like a closed one, and a decision that goes against an earlier one. In the trial that shows under What changes, not while typing.
 - A simple page for each project with its status, action items, blockers, ideas and decisions.
 - A **Next day** button, so that several days can be tried in one sitting.
 - A counter for the time each project takes and for each change left out or corrected.
@@ -43,9 +44,9 @@ How it was worked out. A token is a piece of a word, and AI is paid by the token
 
 These amounts are guesses until real use is measured. Thinking is the least certain one. The page used for the trial may not report tokens, so the first real measurement may come with the real product.
 
-- **Plan with Opus 5.6.** A wrong change in the team's knowledge costs more than the difference. The test days can later be run on the cheaper ones, and the owner decides.
+- **Haiku first.** If it misses the target on the 20 test days, Sonnet is used if it passes. The owner decides.
 - **Paying for it.** Credits are bought in advance, at least $5. With automatic top-up off, sorting stops when they are used up, so there is no surprise bill. The Claude Max, Ultra and Team plans include [monthly credits](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers) that would cover this estimate. Pro does not.
-- **For the question to the company:** Anthropic must be allowed to keep the text sent to Opus 5.6 for 30 days.
+- **If the company says no to an outside AI company,** the same test days can judge an open source model that runs inside the company.
 - **Hosting is extra.** Vercel's free plan is for [personal, non-commercial use](https://vercel.com/docs/plans/hobby), so a team's work tool probably needs its Pro plan, from $20 a month. The database is not priced yet. Both are chosen with the real product.
 
 ## Steps
@@ -54,8 +55,8 @@ One after the other, on one branch. Each needs the one before it. Only files in 
 
 ### T1. The daily form
 
-- [ ] Depends on: the owner's yes
-- [ ] Files: `trial/index.html`, `trial/days.json`, `trial/form.test.mjs`
+- [ ] Depends on: nothing
+- [ ] Files: `trial/index.html`, `trial/logic.js`, `trial/logic.test.mjs`
 - [ ] Change: both pages, Skip, Copy yesterday, Next day, the time counter, and data that stays
 - [ ] Result: the owner can fill in several days, and an open idea returns each day until it is closed
 - [ ] Unit: the rules in acceptance checks 2, 17, 18, 20, 21, 22, 23 and 25 of the design
@@ -65,7 +66,7 @@ One after the other, on one branch. Each needs the one before it. Only files in 
 ### T2. Sorting and what changes
 
 - [ ] Depends on: T1
-- [ ] Files: the same, and `trial/sorting.md` with the AI instructions
+- [ ] Files: the same, and `trial/sorting.js` with the AI instructions
 - [ ] Change: sorting, comparing, What changes, Leave out, correcting, Save all, and the project pages
 - [ ] Result: the day's answers become proposed changes, and only saved ones reach the project page
 - [ ] Unit: an answer from the AI in the wrong form is refused, and acceptance checks 5, 16 and 24
@@ -75,7 +76,7 @@ One after the other, on one branch. Each needs the one before it. Only files in 
 ### T3. Is the sorting right?
 
 - [ ] Depends on: T2
-- [ ] Files: `trial/days.json`, `trial/sorting.md`
+- [ ] Files: `trial/days.json`, `trial/sorting.js`
 - [ ] Change: 20 made-up days, each with the changes a careful person would make, written before the AI sees them. They include contradictions, an old blocker that is over, an empty field, an idea like a rejected one, and a day with nothing worth keeping
 - [ ] Result: one tap on **Run the test days** shows how many changes were right, wrong, missed or invented
 - [ ] Unit: the counting is right on a day with known mistakes

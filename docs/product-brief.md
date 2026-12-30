@@ -67,7 +67,7 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
 ## Open questions
 
 - **May the team's work information be kept outside the company's own systems, and may diary text be sent to an AI company to be sorted?** The company has not been asked yet. Until it says yes, only made-up information goes in. A no to the AI part would take away the heart of this version.
-- **Which AI model, and what may it cost each month?** The estimate for 5 people is about $17 with the strongest model considered and about $9 with the middle one. The [trial](../shared/trial-plan.md) shows how good the sorting is. The owner approves any spending first.
+- **Which AI model, and what may it cost each month?** For 5 people the estimate is under $1 with Claude Haiku, about $9 with Sonnet and about $17 with Opus. Haiku is tried first. The [trial](../shared/trial-plan.md) shows how good the sorting is. The owner approves any spending first.
 - **How do people sign in?** With the company's Microsoft account, or with an invitation by email. The first needs the company's IT team.
 - **Does a daily habit need a reminder outside Home Base,** such as an email or a phone notification at the end of the day?
 - Is the name free? Check the web and a trademark register by hand.

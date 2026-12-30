@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home Base trial</title>
+<meta name="claude:search" content="A trial of a daily work diary with three made-up projects: a short form for each project, open ideas to update, accept or reject, and a list of what the answers change. Claude sorts the answers, and a results page shows how quick the form is and how well the sorting did on 20 test days.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light;--page:#F3F1FC;--card:#fff;--ink:#17152B;--gray:#5D5A72;--pri:#5642DC;--nav:#5642DC;--pri2:#E6E1FD;--soft:#ECE9F8;--btn:#5642DC;--on-btn:#fff;--nav-on:#4632C4;--sh:0 6px 24px rgba(63,48,140,.07);--g:#DDF4E6;--gt:#12633A;--r:#FDE3E3;--rt:#A31D2B;--a:#FCEBCF;--at:#7A4A00}
+:root[data-theme=dark]{color-scheme:dark;--page:#131120;--card:#1F1C30;--ink:#F4F2FC;--gray:#B3AEC9;--pri:#9A8BFF;--nav:#1B1830;--pri2:#332C5E;--soft:#322E48;--btn:#6652EA;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#131120;--card:#1F1C30;--ink:#F4F2FC;--gray:#B3AEC9;--pri:#9A8BFF;--nav:#1B1830;--pri2:#332C5E;--soft:#322E48;--btn:#6652EA;--sh:none;--g:#173B29;--gt:#8FE0B0;--r:#4A1F28;--rt:#FFB3B8;--a:#43320F;--at:#F6CE85}}
+*{box-sizing:border-box;margin:0;min-width:0}
+[hidden]{display:none!important}
+body{font:.9375rem/1.45 Figtree,"Segoe UI",system-ui,sans-serif;background:var(--page);color:var(--ink);display:flex;min-height:100vh;overflow-wrap:break-word}
+button,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit;position:relative}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+svg{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+nav{width:104px;background:var(--nav);border-radius:0 32px 32px 0;padding:26px 10px;display:flex;flex-direction:column;gap:10px;align-items:center;color:#fff;flex:none;position:sticky;top:0;height:100vh}
+.logo{width:46px;height:46px;border-radius:16px;background:#fff;color:#5642DC;display:grid;place-items:center;margin-bottom:20px}
+nav a{width:84px;padding:11px 0 9px;border-radius:18px;display:grid;justify-items:center;gap:4px;font-size:.8125rem;font-weight:550;color:inherit;text-decoration:none}
+nav a[aria-current]{background:#fff;color:var(--nav-on)}
+nav :focus-visible{outline-color:#fff}
+main{flex:1;padding:36px 36px 36px;max-width:1400px}
+
+h1{font-size:2.125rem;line-height:1.15;letter-spacing:-.6px;font-weight:750;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+h2{font-size:1.125rem;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.h3{font-size:1.625rem;line-height:1.15;letter-spacing:-.6px;font-weight:750;margin:0;overflow-wrap:anywhere}
+small,p{color:var(--gray)}
+small{font-size:.84375rem;font-weight:450;display:block}h2 small{display:inline}
+p{font-size:1rem;margin-top:6px}b{font-weight:650}
+.sm{font-size:.9375rem;margin-top:0}.big{color:var(--ink);font-size:1.125rem;margin:0 0 16px}.mt{margin-top:24px}
+.top{margin-bottom:22px}.top p.sm{margin-top:6px}.top h1 .lab{font-size:.875rem}
+.crumb{color:var(--pri);font-weight:650;font-size:.84375rem;margin-bottom:4px}
+.grid{display:grid;gap:20px;align-items:start}.stack{display:grid;gap:20px}
+.two{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.di{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr)}.tk{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.card{background:var(--card);border-radius:26px;padding:22px 24px;box-shadow:var(--sh)}
+.row{display:flex;align-items:center;gap:14px;padding:9px 0;width:100%}.gr{flex:1}
+.sd{padding:11px 14px;margin:0 -14px;border-radius:15px;width:calc(100% + 28px)}button.sd:hover,.sel{background:var(--page)}
+.lab{font-size:.8125rem;font-weight:650;border-radius:10px;padding:4px 10px;display:inline-flex;gap:5px;align-items:center;letter-spacing:0;white-space:nowrap;flex:none;background:var(--soft);color:var(--ink);line-height:1.45}
+.lab.g{background:var(--g);color:var(--gt)}.lab.r{background:var(--r);color:var(--rt)}.lab.a{background:var(--a);color:var(--at)}.lab.v{background:var(--pri2)}
+.btn{background:var(--btn);color:var(--on-btn);border-radius:15px;min-height:44px;padding:6px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:650;text-align:center}
+.btn.ghost{background:var(--pri2);color:var(--ink)}.btn.lg{min-height:52px}.btn.off{opacity:.45}.btn.bad{background:var(--r);color:var(--rt)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cp{display:inline-flex;align-items:center;gap:6px;color:var(--pri);font-weight:650;font-size:.875rem;min-height:24px;white-space:nowrap;flex:none}
+.cp::after,.hw button::after,.chip::after{content:"";position:absolute;inset:-10px -8px}
+.hw button::after{inset:-5px -3px}.chip::after{inset:-3px 0}
+
+.pc .in1{display:flex;align-items:center;gap:8px 16px}.pc .two2{width:250px;margin:0}.pc .side{display:flex;align-items:center;gap:16px}
+.two2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}.two2 .btn{padding:6px 10px}
+.pc.dn .gr b,.pc.dn small{opacity:.8}
+.note{background:var(--pri2);border-radius:18px;padding:14px 18px;color:var(--ink);font-size:.9375rem;margin:0}
+.trial{margin-top:8px}
+
+.eh{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;margin-bottom:16px}
+.eh .crumb{grid-column:1}.eh .h3{grid-column:1}.eh .act{grid-column:2;grid-row:1/3}.eh .back{display:none}
+.q1{margin-bottom:18px}.qh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px;min-height:30px}.qh>:first-child{flex:1 1 8em}
+.in{display:block;width:100%;background:var(--page);border:0;border-radius:15px;padding:12px 15px;min-height:70px;font-size:1rem;line-height:1.45;resize:none;overflow:hidden;field-sizing:content}
+.in::placeholder{color:var(--gray);opacity:1}
+.in.s1{min-height:48px}
+.yn{display:flex;gap:10px}.yn button{flex:1;max-width:170px;min-height:46px;border-radius:14px;background:var(--page);display:flex;align-items:center;justify-content:center;gap:7px;font-weight:650}
+.yn svg{display:none}.yn [aria-pressed=true] svg{display:block}
+.yn [aria-pressed=true],.hw [aria-pressed=true],.sg [aria-pressed=true]{background:var(--pri2);box-shadow:inset 0 0 0 2px var(--pri)}
+.q2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
+.idea{border-radius:20px;padding:16px 18px;box-shadow:inset 0 0 0 1.5px var(--soft)}
+.idea .q1{margin-bottom:12px}.idea .in{min-height:48px}.nw{margin-bottom:10px}.it{font-size:1.0625rem}
+.more{margin-top:8px}
+.uh{display:flex;gap:12px;align-items:flex-start}.uh small{margin-top:2px}.idea>.cp{margin-top:10px}.uh+.q1{margin-top:8px}
+.ig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-bottom:14px}.ig.solo{grid-template-columns:minmax(0,1fr)}.ig>div{display:grid;gap:14px;align-content:start}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2em,1fr));gap:8px;margin-bottom:12px}.sg button{min-height:44px;padding:4px;border-radius:13px;background:var(--page);text-align:center;font-weight:650;font-size:.90625rem}
+.sg [aria-pressed=true].s1{background:var(--g);color:var(--gt);box-shadow:inset 0 0 0 2px var(--gt)}.sg [aria-pressed=true].s2{background:var(--r);color:var(--rt);box-shadow:inset 0 0 0 2px var(--rt)}
+.nt{color:var(--gt);font-weight:600;margin-bottom:8px}.nt.no{color:var(--rt)}
+.hw{display:flex;flex-wrap:wrap;gap:10px 7px;margin-bottom:10px}.hw button{background:var(--page);border-radius:11px;padding:6px 11px;min-height:34px;font-size:.875rem;font-weight:600}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:6px}
+.miss{color:var(--rt);font-weight:600;font-size:.9375rem;margin:12px 0 0;text-align:right}
+
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.chg{background:var(--page);border-radius:20px;padding:15px 17px}.ct{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.chg p{font-size:.9375rem;color:var(--ink);margin-top:7px}.chg p.old{color:var(--gray);text-decoration:line-through}
+.new{display:block;width:100%;background:var(--g);color:var(--gt);border:0;border-radius:11px;padding:10px 11px;min-height:44px;font-size:.9375rem;margin-top:7px;line-height:1.45;white-space:pre-wrap}
+button.new:hover{box-shadow:inset 0 0 0 1.5px var(--gt)}textarea.new,select.new{font-size:1rem;resize:none;overflow:hidden;field-sizing:content;box-shadow:inset 0 0 0 2px var(--gt)}
+.chg small.xt{margin-top:6px}.chg.out>:not(.ct){opacity:.5}.chg.out .new{text-decoration:line-through}
+.ask{margin-top:12px;padding-top:12px;border-top:1.5px solid var(--soft)}.ask .btns{margin-top:10px}.ask p{margin-top:0}
+.ask .btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--pri)}.ask .btn{font-size:.875rem;padding:6px 14px}
+.bone{background:var(--soft);border-radius:10px;height:14px;margin:10px 0;animation:pulse 1.4s ease-in-out infinite alternate}.bone.t{width:45%;height:20px}
+@keyframes pulse{to{opacity:.45}}
+.okc{width:64px;height:64px;border-radius:50%;background:var(--g);color:var(--gt);display:grid;place-items:center;margin:40px auto 14px}.done{max-width:460px;margin:0 auto;text-align:center}.done h1{justify-content:center}.done .card{margin-top:20px}.done .btn{width:100%}
+
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.chip{background:var(--card);border-radius:13px;padding:8px 15px;font-weight:600;min-height:38px}.chip[aria-pressed=true]{background:var(--btn);color:#fff}
+.next{display:flex;gap:4px 14px;padding:12px 0 0}.next b{width:140px;flex:none}.next ul{list-style:none;padding:0;display:grid;gap:4px}
+.ms{display:flex;align-items:center;gap:11px;padding:8px 0}.ms i{width:9px;height:9px;border-radius:50%;background:var(--pri);flex:none;margin:0 6px}
+.dec{background:var(--g);border-radius:18px;padding:16px 18px;color:var(--gt)}.dec p{color:var(--ink);margin:2px 0 10px}.dec small{color:inherit}
+.dec.no{background:var(--r);color:var(--rt)}.dec.idp{background:var(--pri2);color:var(--ink)}.dec.idp small{color:var(--gray)}
+.gw{padding:10px 0 12px}.gw .sm{margin:2px 0 5px}.qa{margin-top:12px}.qa p{color:var(--ink);white-space:pre-wrap;margin-top:1px}
+.ic{width:42px;height:42px;border-radius:14px;background:var(--pri2);color:var(--pri);display:grid;place-items:center;flex:none}
+.only-phone{display:none}.dh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px;margin-bottom:16px}.dh .h3{flex:1 1 6em}
+
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.num{background:var(--page);border-radius:18px;padding:14px 16px}.num strong{display:block;font-size:1.625rem;font-weight:750;letter-spacing:-.6px;line-height:1.2}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;border-radius:9px;background:var(--pri)}
+details{border-top:1.5px solid var(--soft)}summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-weight:600;padding:6px 0}summary::-webkit-details-marker{display:none}summary small{flex:none;max-width:60%;text-align:right}
+details[open]{padding-bottom:12px}details li{font-size:.875rem;color:var(--gray);margin-top:4px}details ul{padding-left:18px}.days{margin-top:14px}
+
+#saved{font-size:.84375rem;margin-top:18px;text-align:right}
+#saved.warn{position:sticky;bottom:14px;pointer-events:none;width:fit-content;margin-left:auto;background:var(--a);color:var(--at);font-weight:600;border-radius:14px;padding:10px 16px;text-align:left}
+
+@media(max-width:1120px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.di{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}.q2.nwrap{grid-template-columns:minmax(0,1fr)}.nwrap>div+div{margin-top:20px}}
+@media(max-width:860px){
+  body{display:block}
+  nav{position:fixed;inset:auto 0 0;z-index:2;width:auto;height:auto;flex-direction:row;gap:0;background:var(--card);border-radius:0;padding:8px 8px 14px;color:var(--gray);box-shadow:0 -4px 20px rgba(63,48,140,.06)}
+  nav .logo{display:none}nav a{flex:1;width:auto;gap:3px;padding:3px 0;font-size:.75rem;font-weight:600;min-height:44px}nav a[aria-current]{background:none;color:var(--pri)}nav :focus-visible{outline-color:var(--pri)}
+  [data-deep] nav{display:none}
+  main{padding:26px 18px 110px;max-width:640px;margin:0 auto}[data-deep] main{padding-bottom:26px}body:not([data-deep]) #saved.warn{bottom:84px}
+  h1{font-size:1.6875rem}.h3{font-size:1.4375rem}.top{margin-bottom:14px}
+  .grid,.stack{gap:14px}.two,.di,.tk,.q2,.ig,.cg{grid-template-columns:minmax(0,1fr)}
+  .card{padding:18px 20px}
+  .only-phone{display:block}span.only-phone{display:inline}.only-desk{display:none!important}.di>.stack,.entry-top{display:none}
+  .pc .in1{display:block}.pc .two2{width:auto;margin-top:14px}.pc.dn .in1{display:flex}
+  .entry.card{background:none;box-shadow:none;padding:0;border-radius:0}.entry .blk{background:var(--card);border-radius:26px;padding:18px 20px;box-shadow:var(--sh);margin-bottom:14px}
+  .entry .blk>.q1:last-child,.entry .q2>.q1:last-child{margin-bottom:0}.nwrap{display:block}.q2.nwrap>div+div{margin-top:0}
+  .eh{grid-template-columns:auto 1fr auto;margin-bottom:12px;gap:4px 4px}.eh .back,.backr .back{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px}.eh .h3{grid-column:2;grid-row:1}.eh .act{grid-column:3;grid-row:1}.eh .crumb{grid-column:1/-1;grid-row:2;margin:-4px 0 0 4px}
+  .eh .act.btn{background:none;color:var(--pri);padding:0;font-size:.875rem}.eh small.act{grid-column:1/-1;grid-row:3;font-size:.9375rem;margin-top:6px}
+  .backr{display:flex;align-items:center;gap:4px}.backr h1{font-size:1.4375rem;flex:1}
+  .qh{align-items:flex-end}.nw{border-radius:0;padding:4px 0 0;box-shadow:none}
+  .ig{gap:14px}.ig .idea{background:var(--card);border-radius:26px;padding:18px 20px;box-shadow:var(--sh)}
+  .ft{flex-direction:column-reverse;align-items:stretch;gap:10px}.ft .btn{width:100%}.miss,#saved{text-align:left}
+  .cg{gap:14px}.changes.card{background:none;box-shadow:none;padding:0;border-radius:0}.changes .chg{background:var(--card);box-shadow:var(--sh)}.changes .chg textarea.new{background:var(--g)}
+  .tk:not(.picked)>:last-child:not(:first-child){display:none}.tk.picked>:first-child{display:none}
+  .nums{grid-template-columns:minmax(0,1fr)}.dh .h3{font-size:1.4375rem}
+  .next,.next b{display:block}
+}
+@media(min-width:861px){.back{display:none}}
+@media(max-width:360px){main{padding-inline:14px}.card,.entry .blk,.ig .idea{padding-inline:16px}.sg button{font-size:.84375rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+  <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+  <a href="#diary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg><span>Diary</span></a>
+  <a href="#projects"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/></svg><span>Projects</span></a>
+  <a href="#results"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg><span>Results</span></a>
+</nav>
+<main>
+  <div id="view"></div>
+  <p id="saved"></p>
+</main>
+<script type="module">
+import * as L from './logic.js';
+import { MODELS, buildPrompt, isModel, needsAI, parseReply, readTestDay, scoreDay } from './sorting.js';
+
+const $ = (id) => document.getElementById(id);
+const wait = (ms) => new Promise((r) => { setTimeout(r, ms); });
+const within = (ms, promise) => Promise.race([promise, wait(ms).then(() => { throw Object.assign(new Error('Too slow'), { code: 'timeout' }); })]);
+const use = async (name) => (await window.claude?.use(name)) ?? null;
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+// ---------- storage: every edit goes to this device at once, and to the page's storage a moment later ----------
+
+const LOCAL = 'home-base-trial/';
+/** base: what is known to be stored, by path. */
+const store = { db: null, alone: false, kept: true, writes: new Map(), base: new Map() };
+
+function readLocal(path) {
+  try { return JSON.parse(localStorage.getItem(LOCAL + path)); } catch { return null; }
+}
+function writeLocal(path, record) {
+  try {
+    if (record) localStorage.setItem(LOCAL + path, JSON.stringify(record));
+    else localStorage.removeItem(LOCAL + path);
+    store.kept = true;
+  } catch { store.kept = false; }
+}
+function localPaths(prefix = '') {
+  try { return Object.keys(localStorage).filter((k) => k.startsWith(LOCAL + prefix)).map((k) => k.slice(LOCAL.length)); } catch { return []; }
+}
+
+/** `newHere`: the trial was started without storage, so it must not replace one that is stored. */
+function save(path, doc) {
+  const newHere = store.alone && (readLocal(path)?.newHere ?? !readLocal(path));
+  writeLocal(path, { doc, synced: false, newHere });
+  const w = store.writes.get(path) ?? { running: false, tries: 0, since: Date.now() };
+  clearTimeout(w.timer);
+  Object.assign(w, { doc, timer: setTimeout(push, 800, path) });
+  store.writes.set(path, w);
+  showSaved();
+}
+async function push(path) {
+  const w = store.writes.get(path);
+  if (!w || w.running || store.alone) return;
+  clearTimeout(w.timer);
+  w.running = true;
+  let doc;
+  try {
+    if (path.startsWith('days/')) await within(10_000, mergeStored(path, w));
+    ({ doc } = w);
+    await within(20_000, store.db.doc(path).set(JSON.parse(JSON.stringify(doc))));
+    store.base.set(path, doc);
+    w.tries = 0;
+    if (w.doc === doc && store.writes.get(path) === w) {
+      store.writes.delete(path);
+      writeLocal(path, { doc, synced: true });
+    }
+  } catch { w.tries += 1; }
+  w.running = false;
+  if (store.writes.get(path) === w) w.timer = setTimeout(push, w.tries ? Math.min(60_000, 3_000 * 2 ** w.tries) : 0, path);
+  showSaved();
+}
+/** Another device may have written the same day since this one last looked. */
+async function mergeStored(path, w) {
+  const stored = await getDoc(path);
+  const base = store.base.get(path);
+  if (!stored || stored.updatedAt <= (base?.updatedAt ?? 0) || store.writes.get(path) !== w) return;
+  w.doc = L.mergeDays(base, w.doc, stored);
+  store.base.set(path, stored);
+  writeLocal(path, { doc: w.doc, synced: false });
+  S.days.set(path, w.doc);
+  if (!isTyping()) render();
+}
+const isTyping = () => /TEXTAREA|SELECT/.test(document.activeElement?.tagName);
+const pushAll = () => Promise.all([...store.writes.keys()].map(push));
+const isLate = () => [...store.writes.values()].some((w) => w.tries > 0 || Date.now() - w.since > 12_000);
+
+function showSaved() {
+  const el = $('saved');
+  let text = '';
+  let warn = false;
+  if (S.ready === 'ok') {
+    if (!store.kept) { text = 'Not saved yet. Keep this page open.'; warn = store.alone || store.writes.size > 0; if (!warn) text = 'Saved'; }
+    else if (store.alone) text = 'This page cannot reach its storage. Your text is kept on this device only.';
+    else if (isLate()) { text = 'Not saved yet. Your text is kept on this device.'; warn = true; }
+    else text = store.writes.size ? 'Saving' : 'Saved';
+  }
+  if (el.textContent === text) return;
+  el.setAttribute('aria-live', warn ? 'polite' : 'off');
+  el.classList.toggle('warn', warn);
+  el.textContent = text;
+  if (ui.view === 'changes' && isSaved()) render();
+}
+
+/** A cached answer may be old, so ask again. A cached "not there" never counts as empty. */
+async function fresh(read, found) {
+  for (let n = 0; ; n += 1) {
+    const snap = await read();
+    if (!snap.metadata?.fromCache) return snap;
+    if (n === 4 && found(snap)) return snap;
+    if (n === 4) throw new Error('Not sure that nothing is stored');
+    await wait(600);
+  }
+}
+const getDoc = async (path) => {
+  const snap = await fresh(() => store.db.doc(path).get(), (s) => s.exists);
+  return snap.exists ? structuredClone(snap.data()) : null;
+};
+const getAll = async (name) => (await fresh(() => store.db.collection(name).get(), (s) => s.docs.length > 0)).docs.map((d) => structuredClone(d.data()));
+
+/** The newer of what is stored and what is on this device. What was deleted elsewhere is dropped here too. */
+function newest(path, stored) {
+  const local = readLocal(path);
+  if (stored) store.base.set(path, stored);
+  if (!local) return stored;
+  if (!stored && local.synced) { writeLocal(path, null); return null; }
+  if (stored && stored.updatedAt >= local.doc.updatedAt) { writeLocal(path, { doc: stored, synced: true }); return stored; }
+  save(path, local.doc);
+  return local.doc;
+}
+const TESTS = (t) => `tests/${t.model}_${t.id}`;
+const DAYS = (d) => `days/${d.day}`;
+function newestOf(prefix, stored, pathOf) {
+  const byPath = new Map(stored.map((d) => [pathOf(d), d]));
+  const paths = new Set([...byPath.keys(), ...localPaths(prefix)]);
+  return new Map([...paths].map((p) => [p, newest(p, byPath.get(p) ?? null)]).filter(([, d]) => d));
+}
+
+async function loadAll() {
+  store.db = await use('db');
+  store.alone = !store.db;
+  if (store.alone) return loadLocal();
+  const [knowledge, check, days, tests] = await Promise.all([getDoc('trial/knowledge'), getDoc('trial/check'), getAll('days'), getAll('tests')]);
+  if (knowledge && readLocal('trial/knowledge')?.newHere) localPaths().forEach((p) => writeLocal(p, null));
+  return { knowledge: newest('trial/knowledge', knowledge), check: newest('trial/check', check), days: newestOf('days/', days, DAYS), tests: newestOf('tests/', tests, TESTS) };
+}
+function loadLocal() {
+  const all = (prefix) => new Map(localPaths(prefix).map((p) => [p, readLocal(p)?.doc]).filter(([, d]) => d));
+  return { knowledge: readLocal('trial/knowledge')?.doc ?? null, check: readLocal('trial/check')?.doc ?? null, days: all('days/'), tests: all('tests/') };
+}
+
+// ---------- state ----------
+
+/** ready: loading, slow, start (nothing stored yet), ok */
+const S = { ready: 'loading', knowledge: null, days: new Map(), tests: new Map(), check: null };
+const ui = { view: 'diary', sort: { is: 'idle' }, tab: {}, sel: {}, copies: {}, correcting: null, waits: false, checking: false, run: null, opened: new Set(), reset: 'no', testDays: null, lastInput: Date.now(), loadedAt: 0 };
+
+const today = () => L.localDay(new Date());
+const dayNow = () => S.knowledge.day;
+const dayDoc = () => S.days.get(`days/${dayNow()}`) ?? L.blankDay(dayNow());
+const allDays = () => [...S.days.values()];
+const projectOf = (pid) => S.knowledge.projects.find((p) => p.id === pid);
+const isSaved = () => S.knowledge?.savedDay === dayNow();
+
+function setKnowledge(k) { S.knowledge = k; save('trial/knowledge', k); }
+function setDay(doc, { quiet = false } = {}) {
+  const next = { ...doc, updatedAt: Date.now() };
+  S.days.set(DAYS(next), next);
+  ui.unsavedTime = quiet;
+  if (!quiet) save(DAYS(next), next);
+}
+const edit = (pid, patch) => { stopSort(); setDay(L.editEntry(dayDoc(), pid, patch)); };
+
+function take(data) {
+  Object.assign(S, data, { ready: data.knowledge ? 'ok' : 'start' });
+  ui.loadedAt = Date.now();
+  if (S.ready === 'ok') {
+    const now = today();
+    const what = L.dayOnOpen(S.knowledge, dayDoc(), now);
+    if (what === 'move') setKnowledge(L.moveToDay(S.knowledge, dayDoc(), now, Date.now()));
+    ui.waits = what === 'waits';
+  }
+  render();
+  showSaved();
+}
+let loading = 0;
+function load() {
+  const mine = ++loading;
+  S.ready = 'loading';
+  render();
+  const slow = setTimeout(() => { if (mine === loading && S.ready === 'loading') { S.ready = 'slow'; render(); } }, 10_000);
+  loadAll().then((data) => { if (mine === loading) take(data); }, () => { if (mine === loading) { S.ready = 'slow'; render(); } })
+    .finally(() => clearTimeout(slow));
+}
+function goOnFromDevice() {
+  loading += 1;
+  store.alone = true;
+  take(loadLocal());
+}
+/** Coming back to a page that stayed open: another device may have gone on meanwhile. */
+async function refresh() {
+  const busy = () => S.ready !== 'ok' || store.alone || store.writes.size > 0 || ui.sort.is === 'working' || ui.run?.on || isTyping();
+  if (busy() || Date.now() - ui.loadedAt < 30_000) return;
+  const before = S.days;
+  const data = await loadAll().catch(() => null);
+  if (data && !busy() && before === S.days) take(data);
+}
+
+/** Before a step that writes the projects: true when another device went on, and this one now shows the same. */
+async function caughtUp() {
+  if (store.alone) return false;
+  const stored = await within(4_000, getDoc('trial/knowledge')).catch(() => null);
+  if (!stored || stored.updatedAt <= S.knowledge.updatedAt) return false;
+  const data = await within(10_000, loadAll()).catch(() => null);
+  if (data) take(data); else S.knowledge = stored;
+  return true;
+}
+
+// ---------- the AI ----------
+
+const REFUSED = ['not_granted', 'sampling_disabled'];
+async function ask(prompt, key, signal, effort = 'medium') {
+  const { id, tier } = MODELS[key];
+  const from = performance.now();
+  const answer = await within(150_000, (async () => {
+    const sample = await use('sample');
+    if (!sample) throw Object.assign(new Error('No access'), { code: 'not_granted' });
+    signal?.throwIfAborted();
+    return sample(prompt, { model: id, modelTier: tier, effort, cache: false, signal });
+  })());
+  if (answer.truncated) throw Object.assign(new Error('The answer was cut off'), { code: 'truncated' });
+  return { text: answer.text, ms: Math.round(performance.now() - from), modelApplied: answer.modelApplied ?? null };
+}
+const whoAnswered = (key, modelApplied) => (isModel(key, modelApplied)
+  ? `${MODELS[key].name} answered.`
+  : `Your plan answered with another Claude model, not ${MODELS[key].name}.${modelApplied ? ` It was ${modelApplied}.` : ''}`);
+function sayError(code) {
+  if (REFUSED.includes(code)) return 'Claude is not allowed to answer on this page. Try again and choose Allow when Claude asks. If it does not ask, check in your Claude settings that pages like this one may use Claude.';
+  if (code === 'rate_limited') return 'Your Claude allowance is used up for now. Try again later.';
+  if (code === 'timeout') return 'Claude took too long to answer.';
+  return 'Claude did not give a usable answer.';
+}
+
+async function checkAI() {
+  ui.checking = true;
+  render();
+  let check;
+  try {
+    const { modelApplied, ms } = await ask('Answer with the one word: yes', 'haiku', undefined, 'low');
+    check = { ok: isModel('haiku', modelApplied), modelApplied, ms, code: null };
+  } catch (e) { check = { ok: false, modelApplied: null, ms: 0, code: e?.code ?? 'failed' }; }
+  ui.checking = false;
+  ui.justChecked = true;
+  S.check = { ...check, updatedAt: Date.now() };
+  save('trial/check', S.check);
+  render();
+}
+const sayCheck = (c) => (c.code ? sayError(c.code) : c.ok ? 'It works. Haiku 5.5 answered.' : whoAnswered('haiku', c.modelApplied));
+
+function stopSort() {
+  ui.sort.ctrl?.abort();
+  ui.sort = { is: 'idle' };
+}
+function propose(sorted, model) {
+  setDay({ ...dayDoc(), proposal: L.buildProposal({ knowledge: S.knowledge, dayDoc: dayDoc(), sorted, model }) });
+}
+async function startSort() {
+  stopSort();
+  const { entries } = dayDoc();
+  if (!needsAI(S.knowledge, entries)) { propose(null, null); render(); return; }
+  const mine = { is: 'working', ctrl: new AbortController() };
+  ui.sort = mine;
+  render();
+  try {
+    const { text, modelApplied } = await ask(buildPrompt(S.knowledge, entries), 'haiku', mine.ctrl.signal);
+    if (ui.sort !== mine) return;
+    propose(parseReply(text, S.knowledge, entries), modelApplied ?? 'other');
+    ui.sort = { is: 'idle' };
+  } catch (e) {
+    if (ui.sort !== mine) return;
+    ui.sort = { is: 'failed', code: e?.code };
+  }
+  if (ui.view === 'changes') render();
+}
+
+async function saveAll() {
+  const open = L.openQuestions(dayDoc().proposal)[0];
+  if (open) { sayMissing({ id: `${open.id}-yes`, text: 'Does the new decision replace the old one?' }); return; }
+  $('go').disabled = true;
+  if (await caughtUp()) { go(isSaved() ? 'changes' : 'diary'); return; }
+  const doc = dayDoc();
+  setKnowledge(L.applyProposal(S.knowledge, doc, Date.now()));
+  push(DAYS(doc));
+  await push('trial/knowledge');
+  go('changes');
+}
+async function nextDay() {
+  $('next-day').disabled = true;
+  if (await caughtUp()) { go('diary'); return; }
+  setKnowledge(L.moveToDay(S.knowledge, dayDoc(), L.nextWorkDay(dayNow()), Date.now()));
+  Object.assign(ui, { copies: {}, waits: false, sort: { is: 'idle' } });
+  go('diary');
+}
+
+// ---------- test days ----------
+
+const resultOf = (key, id) => S.tests.get(TESTS({ model: key, id }));
+async function loadTestDays() {
+  if (ui.testDays) return;
+  try {
+    const answer = await fetch('./days.json');
+    if (!answer.ok) throw new Error(answer.status);
+    ui.testDays = (await answer.json()).days.map(readTestDay);
+  } catch { ui.testDays = 'failed'; }
+  if (ui.view === 'results') render();
+}
+async function runTests(key) {
+  const run = { key, on: true, ctrl: new AbortController(), code: null };
+  ui.run = run;
+  for (const day of ui.testDays) {
+    if (resultOf(key, day.id)) continue;
+    render();
+    let result = { changes: [], similar: [], against: [] };
+    if (needsAI(day.knowledge, day.entries)) {
+      let answer = {};
+      try {
+        answer = await ask(buildPrompt(day.knowledge, day.entries), key, run.ctrl.signal);
+        result = parseReply(answer.text, day.knowledge, day.entries);
+      } catch (e) {
+        if (run.ctrl.signal.aborted) break;
+        if (e?.code === 'rate_limited' || REFUSED.includes(e?.code)) { run.code = e.code; break; }
+        result = { error: sayError(e?.code) };
+      }
+      Object.assign(result, { ms: answer.ms, modelApplied: answer.modelApplied, raw: answer.text });
+    } else result.noCall = true;
+    const doc = { model: key, id: day.id, ...scoreDay(day.expected, result, day), failed: Boolean(result.error), noCall: Boolean(result.noCall), updatedAt: Date.now() };
+    S.tests.set(TESTS(doc), doc);
+    save(TESTS(doc), doc);
+    if (run.ctrl.signal.aborted) break;
+  }
+  run.on = false;
+  if (ui.view === 'results') render();
+}
+/** Deletes for good. What cannot be deleted now is still there, so it can be tried again. */
+async function removeDocs(paths) {
+  for (const path of paths) {
+    const w = store.writes.get(path);
+    clearTimeout(w?.timer);
+    store.writes.delete(path);
+    if (!store.alone) await within(15_000, store.db.doc(path).delete());
+    writeLocal(path, null);
+  }
+}
+async function runAgain(key) {
+  const paths = [...S.tests].filter(([, t]) => t.model === key).map(([p]) => p);
+  ui.run = { key, on: true, ctrl: new AbortController() };
+  render();
+  try { await removeDocs(paths); } catch { ui.run = { key, on: false, code: 'delete' }; render(); return; }
+  paths.forEach((p) => S.tests.delete(p));
+  runTests(key);
+}
+async function startOver() {
+  ui.reset = 'working';
+  render();
+  stopSort();
+  try {
+    await removeDocs([...S.days.keys(), 'trial/knowledge']);
+    Object.assign(S, { ready: 'start', knowledge: null, days: new Map() });
+    Object.assign(ui, { reset: 'no', tab: {}, sel: {}, copies: {} });
+    go('diary');
+  } catch { ui.reset = 'failed'; render(); }
+}
+function startTrial() {
+  const { knowledge, days } = L.seed(today(), Date.now());
+  for (const d of days) { S.days.set(DAYS(d), d); save(DAYS(d), d); }
+  S.ready = 'ok';
+  setKnowledge(knowledge);
+  go('diary');
+}
+
+// ---------- drawing ----------
+
+const ICON = {
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+  plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+  right: '<path d="m9 18 6-6-6-6"/>',
+  left: '<path d="m15 18-6-6 6-6"/>',
+  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+  folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2"/><path d="M8 10v4"/><path d="M12 10v2"/><path d="M16 10v6"/>',
+};
+function icon(name, size = 18) {
+  const box = document.createElement('template');
+  box.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+  return box.content.firstChild;
+}
+/** h('p.sm', { id: 'x', onclick }, 'text', node). Text always goes in as text. */
+function h(tag, props, ...kids) {
+  const [name, ...classes] = tag.split('.');
+  const el = document.createElement(name);
+  if (classes.length) el.className = classes.join(' ');
+  if (name === 'button') el.type = 'button';
+  for (const [key, value] of Object.entries(props ?? {})) {
+    if (value === undefined || value === null) continue;
+    if (key in el && !key.startsWith('aria')) el[key] = value; else el.setAttribute(key, value);
+  }
+  el.append(...kids.flat(3).filter((k) => k !== null && k !== undefined && k !== false && k !== ''));
+  return el;
+}
+const button = (cls, props, ...kids) => h(`button.${cls}`, props, ...kids);
+const fit = (el) => { if (!CSS.supports('field-sizing', 'content')) { el.style.height = 'auto'; el.style.height = `${el.scrollHeight}px`; } };
+
+function render() {
+  const [name, id] = splitView(ui.view);
+  const view = S.ready === 'ok' ? VIEWS[name](id) : name === 'results' && S.ready === 'start' ? VIEWS.results() : BEFORE[S.ready]();
+  const at = document.activeElement?.id;
+  $('view').replaceChildren(...[view].flat());
+  document.body.toggleAttribute('data-deep', S.ready === 'ok' && ['answer', 'changes', 'day'].includes(name));
+  const menu = { answer: 'diary', changes: 'diary', day: 'diary', project: 'projects' }[name] ?? name;
+  document.querySelectorAll('nav a').forEach((a) => (a.hash === `#${menu}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  $('view').querySelectorAll('textarea').forEach(fit);
+  if (at && document.activeElement?.id !== at) $(at)?.focus({ preventScroll: true });
+}
+const splitView = (view) => { const at = view.indexOf('-'); return at < 0 ? [view, ''] : [view.slice(0, at), view.slice(at + 1)]; };
+function readHash() {
+  const view = location.hash.slice(1);
+  const [name, id] = splitView(view);
+  const known = { diary: true, projects: true, results: true, changes: true, answer: true, project: true, day: true }[name];
+  const pid = name === 'answer' || name === 'project';
+  if (!known || (S.knowledge && pid && !projectOf(id)) || (S.knowledge && name === 'day' && !S.days.has(`days/${id}`))) return 'diary';
+  return view;
+}
+function show(view) {
+  keepTime();
+  ui.view = view;
+  Object.assign(ui, { correcting: null, justChecked: false });
+  ui.lastInput = Date.now();
+  if (S.ready === 'ok' && splitView(view)[0] === 'answer' && isSaved()) ui.view = `day-${dayNow()}`;
+  render();
+  if (splitView(view)[0] === 'results') loadTestDays();
+  scrollTo(0, 0);
+  ($('view').querySelector('.entry h2') ?? $('view').querySelector('h1'))?.focus({ preventScroll: true });
+}
+function go(view) {
+  show(view);
+  if (location.hash !== `#${view}`) location.hash = view;
+}
+const head = (...kids) => h('h1', { tabIndex: -1 }, ...kids);
+const back = (label, onclick) => button('back', { id: 'back', 'aria-label': label, onclick }, icon('left', 22));
+const label = (text, cls = '') => h(`span.lab${cls && `.${cls}`}`, null, text);
+const STATUS = { 'On track': 'g', 'At risk': 'a', Stuck: 'r', Done: 'v' };
+
+function sayMissing({ id, text }) {
+  $('miss').textContent = `Still to answer: ${text}`;
+  const el = $(id);
+  el?.focus({ preventScroll: true });
+  el?.scrollIntoView({ block: 'center' });
+}
+
+// ---------- before the trial ----------
+
+const bones = (n) => Array.from({ length: n }, () => h('div.card', { 'aria-hidden': 'true' }, h('div.bone.t'), h('div.bone')));
+const BEFORE = {
+  loading: () => [
+    h('div.top', { role: 'status' }, head(L.longDay(today())), h('p', null, 'Opening your diary.')),
+    h('div.grid.two', null, h('div.stack', null, bones(3)), bones(1)),
+  ],
+  slow: () => [
+    h('div.top', null, head('This takes longer than it should'), h('p', null, 'Your diary could not be opened yet. Nothing is lost.')),
+    h('div.btns', null, button('btn', { id: 'again', onclick: load }, 'Try again'),
+      readLocal('trial/knowledge') && button('btn.ghost', { id: 'device', onclick: goOnFromDevice }, 'Go on with what is on this device')),
+  ],
+  start: () => [
+    h('div.top', null, head('Home Base trial'), h('p', null, 'Use the daily form for five work days. It shows whether the form is quick, and whether AI sorts your answers well.')),
+    h('div.card', { style: 'max-width:640px' }, h('h2', null, 'Before you start'),
+      h('p.sm', null, 'The trial comes with three made-up projects, so that you can answer about them as if they were yours. Do not enter real work information.'),
+      store.alone && h('p.sm', { style: 'margin-top:10px' }, 'This page cannot reach its storage. What you write is kept on this device only.'),
+      h('div.btns', null, button('btn.lg', { id: 'start', onclick: startTrial }, 'Start the trial'))),
+  ],
+};
+
+// ---------- the diary ----------
+
+const checkCard = () => h('div.card', null,
+  h('h2', null, 'Check the AI'),
+  h('p.sm', { role: 'status' }, ui.checking ? 'Asking Haiku 5.5.' : S.check ? sayCheck(S.check) : 'One tiny question to Claude Haiku 5.5. It uses a little of your Claude plan, and Claude may ask you to allow it first.'),
+  h('div.btns', null, button('btn.ghost', { id: 'check', disabled: ui.checking, onclick: checkAI }, S.check ? 'Check again' : 'Check the AI')));
+
+function earlierCard() {
+  const days = allDays().filter((d) => d.day < dayNow()).sort((a, b) => (a.day < b.day ? 1 : -1));
+  return h('div.card', null, h('h2', null, 'Earlier days'), days.map((d) => {
+    const n = L.countDay(d, S.knowledge.projects);
+    const text = [n.answered && `${n.answered} answered`, n.skipped && `${n.skipped} skipped`, n.waiting && `${n.waiting} not answered`].filter(Boolean).join(', ');
+    return button('row.sd', { id: `day-${d.day}`, onclick: () => go(`day-${d.day}`) }, h('span.gr', null, h('b', null, L.shortDay(d.day)), h('small', null, text)), icon('right'));
+  }));
+}
+const STATE = { waiting: ['Waiting', 'v'], answered: ['Answered', 'g'], skipped: ['Skipped', ''] };
+
+function projectCard(p) {
+  const entry = L.entryOf(dayDoc(), p.id);
+  const last = L.lastAnsweredDay(allDays(), p.id, dayNow());
+  if (entry.state === 'waiting') {
+    const sub = L.isBlank(entry) ? (last ? `Answered ${L.sayDay(last, dayNow())}` : 'Not answered before') : 'Started today, not finished';
+    return h('div.card.pc', null, h('div.in1', null,
+      h('div.gr', null, h('b', null, p.name), h('small', null, sub)),
+      h('div.two2', null,
+        button('btn.ghost', { id: `skip-${p.id}`, 'aria-label': `Skip ${p.name}`, onclick: () => { stopSort(); setDay(L.skipProject(dayDoc(), p.id)); render(); $(`after-${p.id}`)?.focus({ preventScroll: true }); } }, 'Skip'),
+        button('btn', { id: `answer-${p.id}`, 'aria-label': `Answer ${p.name}`, onclick: () => go(`answer-${p.id}`) }, 'Answer'))));
+  }
+  const after = entry.state === 'skipped'
+    ? ['Answer after all', () => { stopSort(); setDay(L.undoSkip(dayDoc(), p.id)); go(`answer-${p.id}`); }]
+    : ['Change the answers', () => go(`answer-${p.id}`)];
+  return h('div.card.pc.dn', null, h('div.in1', null,
+    h('div.gr', null, h('b', null, p.name), !isSaved() && h('div', null, button('cp', { id: `after-${p.id}`, 'aria-label': `${after[0]}, ${p.name}`, onclick: after[1] }, after[0]))),
+    label(...STATE[entry.state])));
+}
+
+function dayCard() {
+  const doc = dayDoc();
+  if (isSaved()) return h('div.card', null, h('h2', null, 'Saved. That was it for today.'), h('p.sm', null, 'You can go on with the next work day now, or come back tomorrow.'), h('div.btns', null, button('btn.lg', { id: 'next-day', onclick: nextDay }, 'Next day')));
+  if (L.allSkipped(doc, S.knowledge.projects)) return h('div.card', null, h('h2', null, 'Every project is skipped'), h('p.sm', null, 'Nothing changes in your projects.'), h('div.btns', null, button('btn.lg', { id: 'next-day', onclick: nextDay }, 'Next day')));
+  if (!L.isDayDone(doc, S.knowledge.projects)) return null;
+  const review = () => { go('changes'); if (!dayDoc().proposal && ui.sort.is === 'idle') startSort(); };
+  return h('div.card', null, h('h2', null, 'Every project is done'), h('p.sm', null, 'See what your answers change, and save it.'), h('div.btns', null, button('btn.lg', { id: 'review', onclick: review }, 'See what changes')));
+}
+
+const VIEWS = {
+  diary() {
+    const n = L.countDay(dayDoc(), S.knowledge.projects);
+    const done = `${n.answered + n.skipped} of ${S.knowledge.projects.length} done`;
+    return [
+      h('div.top', null,
+        head(h('span.only-desk', null, L.longDay(dayNow())), h('span.only-phone', null, 'Today’s diary')),
+        h('p.only-desk', null, 'Your diary. Colleagues do not see your answers, only what you save from them.'),
+        h('p.sm', null, h('span.only-phone', null, `${L.longDay(dayNow())}. `), `${done}.${n.waiting ? ' Answer or skip each project.' : ''}`),
+        h('small.trial', null, 'Trial with made-up projects. Do not enter real work information.')),
+      h('div.grid.two', null,
+        h('div.stack', null,
+          (!S.check || ui.checking || ui.justChecked) && checkCard(),
+          ui.waits && !isSaved() && h('p.note', null, `Your answers from ${L.shortDay(dayNow())} are not saved yet. Finish this day first, then the next one opens.`),
+          dayCard(), S.knowledge.projects.map(projectCard)),
+        earlierCard()),
+    ];
+  },
+
+  answer(pid) {
+    const p = projectOf(pid);
+    const entry = L.entryOf(dayDoc(), pid);
+    const n = L.countDay(dayDoc(), S.knowledge.projects);
+    const side = h('div.stack', null,
+      h('div.card', null, h('h2', null, 'Today', h('small', null, `${n.answered + n.skipped} of ${S.knowledge.projects.length} done`)),
+        S.knowledge.projects.map((x) => button(`row.sd${x.id === pid ? '.sel' : ''}`, { id: `side-${x.id}`, 'aria-current': x.id === pid ? 'true' : null, onclick: () => go(`answer-${x.id}`) },
+          h('b.gr', null, x.name), x.id === pid ? label('Now', 'v') : label(...STATE[L.entryOf(dayDoc(), x.id).state])))),
+      earlierCard());
+    const top = h('div.top.entry-top', null, head(L.longDay(dayNow())), h('p', null, 'Your diary. Colleagues do not see your answers, only what you save from them.'));
+    const ideas = L.visibleIdeas(p, dayNow());
+    const body = entry.state === 'skipped' ? skippedEntry(p) : entry.page === 2 && ideas.length ? page2(p, entry, ideas) : page1(p, entry, ideas);
+    return [top, h('div.grid.di', null, side, body)];
+  },
+
+  changes() {
+    const doc = dayDoc();
+    if (isSaved()) return doneView(doc);
+    const title = (sub) => h('div.top', null, h('div.backr', null, back('Back to the diary', () => go('diary')), head(h('span', null, 'What changes', h('span.only-desk', null, ' for the team')))), h('p', null, sub));
+    if (!L.isDayDone(doc, S.knowledge.projects)) return [title('Answer or skip each project first.'), button('btn', { id: 'to-diary', onclick: () => go('diary') }, 'To the diary')];
+    if (ui.sort.is === 'working') {
+      return [title('Sorting your answers. This can take half a minute.'),
+        h('p.sr', { role: 'status' }, 'Sorting your answers'),
+        h('div.card.changes', null, h('div.cg', { 'aria-hidden': 'true' }, [1, 2, 3].map(() => h('div.chg', null, h('div.bone.t'), h('div.bone'), h('div.bone')))),
+          h('div.ft', null, h('small', null, 'Your text is kept in your diary.'), button('btn.ghost', { id: 'stop', onclick: () => { stopSort(); render(); } }, 'Stop')))];
+    }
+    if (ui.sort.is === 'failed') {
+      return [title('Your answers are not sorted yet.'), h('div.card', { role: 'alert' }, h('h2', null, 'The sorting did not work'),
+        h('p.sm', null, `${sayError(ui.sort.code)} Your text is kept.`),
+        h('div.btns', null, button('btn', { id: 'again', onclick: startSort }, 'Try again'), onlyMine()),
+        h('small', { style: 'margin-top:12px' }, 'If you save only your ideas and decisions, the action items, blockers and status stay as they are.'))];
+    }
+    if (!doc.proposal) return [title(`From your answers on ${L.longDay(dayNow())}.`), h('div.btns', null, button('btn.lg', { id: 'sort', onclick: startSort }, 'Sort my answers'))];
+    return [title(`From your answers on ${L.longDay(dayNow())}. Nothing is shared before you save.`), proposalCard(doc.proposal)];
+  },
+
+  day(day) {
+    const doc = S.days.get(`days/${day}`);
+    if (!doc) return VIEWS.diary();
+    return [
+      h('div.top', null, h('div.backr', null, back('Back to the diary', () => go('diary')), head(L.longDay(day))), h('p', null, 'What you wrote that day. It cannot be changed any more.')),
+      h('div.stack', null, S.knowledge.projects.map((p) => dayEntry(p, L.entryOf(doc, p.id), day))),
+    ];
+  },
+
+  projects: () => [
+    h('div.top', null, head('Projects'), h('p', null, 'What the team knows, from everything you saved.')),
+    h('div.card', null, S.knowledge.projects.map((p) => button('row.sd', { id: `open-${p.id}`, onclick: () => go(`project-${p.id}`) },
+      h('span.ic.only-desk', { style: 'display:grid' }, icon('folder', 20)), h('span.gr', null, h('b', null, p.name), h('small', null, p.now)), label(p.status, STATUS[p.status]), icon('right')))),
+  ],
+
+  project(pid) {
+    const p = projectOf(pid);
+    const tab = ui.tab[pid] ?? 'overview';
+    const chip = (key, text) => button('chip', { id: `tab-${key}`, 'aria-pressed': String(tab === key), onclick: () => { ui.tab[pid] = key; delete ui.sel[pid]; render(); } }, text);
+    return [
+      h('div.top', null, button('cp.crumb', { id: 'to-projects', onclick: () => go('projects') }, 'Projects'),
+        head(p.name, label(p.status, STATUS[p.status])),
+        h('div.chips', null, chip('overview', 'Overview'), chip('ideas', `Ideas ${p.ideas.length}`), chip('decisions', `Decisions ${p.decisions.length}`))),
+      { overview: overviewTab, ideas: ideasTab, decisions: decisionsTab }[tab](p),
+    ];
+  },
+
+  results: () => resultsView(),
+};
+
+// ---------- one entry ----------
+
+const foot = () => $('go') && ui.foot?.();
+/** Keeps the save button true while typing, without drawing the form again. */
+function footer(p, label2, missing, onDone, left) {
+  const isOff = () => missing(L.entryOf(dayDoc(), p.id)).length > 0;
+  ui.foot = () => {
+    $('go').classList.toggle('off', isOff());
+    const [first] = missing(L.entryOf(dayDoc(), p.id));
+    if ($('miss').textContent) $('miss').textContent = first ? `Still to answer: ${first.text}` : '';
+  };
+  return [
+    h('p.miss', { id: 'miss', role: 'alert' }),
+    h('div.ft', null, left, button(`btn.lg${isOff() ? '.off' : ''}`, { id: 'go', onclick: () => { const [first] = missing(L.entryOf(dayDoc(), p.id)); if (first) sayMissing(first); else onDone(); } }, label2, label2.startsWith('Next') && h('span.only-desk', { style: 'line-height:0' }, icon('arrow')))),
+  ];
+}
+function finish(pid) {
+  setDay(L.finishEntry(dayDoc(), pid));
+  const next = L.nextWaiting(dayDoc(), S.knowledge.projects, pid);
+  if (next) { go(`answer-${next}`); return; }
+  go('changes');
+  if (!dayDoc().proposal) startSort();
+}
+const finishLabel = (pid) => (L.nextWaiting(dayDoc(), S.knowledge.projects, pid) ? 'Save and next' : 'Save and finish');
+
+function field({ id, text, value, onInput, last, small = false, hideLabel = false, hint }) {
+  const area = h(`textarea.in${small ? '.s1' : ''}`, { id, rows: 1, value, placeholder: last ? `${cap(L.sayDay(last.day, dayNow()))}: ${last.text.replaceAll('\n', ' ')}` : hint ?? '', autocomplete: 'off', oninput: () => { onInput(area.value); fit(area); syncCopy(); foot(); } });
+  const copy = last && button('cp', { id: `${id}-copy`, 'aria-describedby': `${id}-l`, onclick: () => {
+    const copied = ui.copies[id];
+    if (copied) delete ui.copies[id]; else ui.copies[id] = last.text;
+    area.value = copied ? L.undoCopy(area.value, copied) : L.addCopy(area.value, last.text);
+    area.oninput();
+  } });
+  function syncCopy() {
+    if (!copy) return;
+    if (ui.copies[id] && !L.canUndoCopy(area.value, ui.copies[id])) delete ui.copies[id];
+    copy.replaceChildren(icon('copy', 15), ui.copies[id] ? 'Undo copy' : `Copy ${L.sayDay(last.day, dayNow())}`);
+  }
+  syncCopy();
+  return h('div.q1', null, h(hideLabel ? 'div.sr' : 'div.qh', null, h('label', { htmlFor: id, id: `${id}-l` }, h('b', null, text)), copy), area);
+}
+const pressed = (on) => ({ 'aria-pressed': String(on) });
+function yesNo({ id, text, value, onPick }) {
+  const pick = (v) => () => { onPick(v); render(); };
+  return h('div.q1', null, h('div.qh', null, h('b', { id: `${id}-l` }, text)),
+    h('div.yn', { role: 'group', 'aria-labelledby': `${id}-l` },
+      button('y', { id, ...pressed(value === true), onclick: pick(true) }, icon('check', 15), 'Yes'),
+      button('n', { id: `${id}-no`, ...pressed(value === false), onclick: pick(false) }, icon('check', 15), 'No')));
+}
+function howField({ id, how, onPick, after }) {
+  return h('div.q1', null, h('div.qh', null, h('b', { id: `${id}-l` }, L.Q.how)),
+    h('div.hw', { role: 'group', 'aria-labelledby': `${id}-l` }, L.HOW.map((x, i) => {
+      const b = button('c', { id: i ? `${id}-${i}` : id, ...pressed(how.includes(x)), onclick: () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        onPick(x, on);
+        foot();
+      } }, x);
+      return b;
+    })), after);
+}
+const toggled = (how, x, on) => L.HOW.filter((y) => (y === x ? on : how.includes(y)));
+
+function entryHead(p, { crumb, title, act, onBack }) {
+  return h('div.eh', null, crumb && h('small.crumb', null, crumb), back('Back', onBack), h('h2.h3', { tabIndex: -1 }, title), act);
+}
+function skippedEntry(p) {
+  return h('div.card.entry', null, entryHead(p, { title: p.name, act: label('Skipped'), onBack: () => go('diary') }),
+    h('div.blk', null, h('p.sm', null, 'Skipped today. Nothing changes in this project.'),
+      h('div.btns', null, button('btn', { id: 'unskip', onclick: () => { edit(p.id, { state: 'waiting' }); render(); } }, 'Answer after all'))));
+}
+
+let made = 0;
+const newId = (kind) => `${kind}-${dayNow()}-${Date.now().toString(36)}${made++}`;
+const newIdea = () => ({ id: newId('i'), name: '', why: '' });
+const newDecision = () => ({ id: newId('d'), name: '', why: '', how: [], details: '' });
+
+function page1(p, entry, ideas) {
+  const now = () => L.entryOf(dayDoc(), p.id);
+  const set = (patch) => edit(p.id, patch);
+  const text = (name) => field({ id: name, text: L.Q[name], value: entry[name], onInput: (v) => set({ [name]: v }), last: L.lastAnswer(allDays(), p.id, dayNow(), L.readField(name)) });
+  const setItem = (list, id, patch) => set({ [list]: now()[list].map((x) => (x.id === id ? { ...x, ...patch(x) } : x)) });
+  const items = (list, has, make, add, draw) => entry[has] && [
+    entry[list].map((x) => h('div.idea.nw', null, draw(x),
+      entry[list].length > 1 && button('cp', { id: `remove-${x.id}`, onclick: () => { set({ [list]: now()[list].filter((y) => y.id !== x.id) }); render(); } }, 'Remove'))),
+    button('cp.more', { id: `add-${list}`, onclick: () => { const x = make(); set({ [list]: [...now()[list], x] }); render(); $(`${list === 'newIdeas' ? 'idea' : 'dec'}-${x.id}-name`).focus(); } }, icon('plus', 15), add),
+  ];
+  const yes = (has, list, make) => (v) => set({ [has]: v, ...(v && !now()[list].length && { [list]: [make()] }) });
+  const skip = button('btn.ghost.act', { id: 'skip', onclick: () => { stopSort(); setDay(L.skipProject(dayDoc(), p.id)); const next = L.nextWaiting(dayDoc(), S.knowledge.projects, p.id); go(next ? `answer-${next}` : 'diary'); } }, 'Skip today');
+  const next = ideas.length ? `Next: ${plural(ideas.length, 'open idea')}` : finishLabel(p.id);
+  return h('div.card.entry', null,
+    entryHead(p, { crumb: ideas.length ? 'Page 1 of 2' : '', title: p.name, act: skip, onBack: () => go('diary') }),
+    h('div.blk', null,
+      yesNo({ id: 'progress', text: L.Q.progress, value: entry.progress, onPick: (v) => set({ progress: v }) }),
+      entry.progress && text('progressText'),
+      h('div.q2', null, text('actions'), text('blockers'))),
+    h('div.q2.nwrap', null,
+      h('div.blk', null, yesNo({ id: 'hasIdeas', text: L.Q.hasIdeas, value: entry.hasIdeas, onPick: yes('hasIdeas', 'newIdeas', newIdea) }),
+        items('newIdeas', 'hasIdeas', newIdea, 'Add another idea', (x) => [
+          field({ id: `idea-${x.id}-name`, text: L.Q.ideaName, value: x.name, small: true, onInput: (v) => setItem('newIdeas', x.id, () => ({ name: v })) }),
+          field({ id: `idea-${x.id}-why`, text: L.Q.ideaWhy, value: x.why, small: true, onInput: (v) => setItem('newIdeas', x.id, () => ({ why: v })) }),
+          h('small', null, 'From tomorrow it is on page 2, until it is accepted or rejected.'),
+        ])),
+      h('div.blk', null, yesNo({ id: 'hasDecisions', text: L.Q.hasDecisions, value: entry.hasDecisions, onPick: yes('hasDecisions', 'newDecisions', newDecision) }),
+        items('newDecisions', 'hasDecisions', newDecision, 'Add another decision', (x) => [
+          field({ id: `dec-${x.id}-name`, text: L.Q.decisionName, value: x.name, small: true, onInput: (v) => setItem('newDecisions', x.id, () => ({ name: v })) }),
+          field({ id: `dec-${x.id}-why`, text: L.Q.why, value: x.why, small: true, onInput: (v) => setItem('newDecisions', x.id, () => ({ why: v })) }),
+          howField({ id: `dec-${x.id}-how`, how: x.how, onPick: (y, on) => setItem('newDecisions', x.id, (d) => ({ how: toggled(d.how, y, on) })) }),
+        ]))),
+    footer(p, next, L.missingPage1, () => { if (!ideas.length) { finish(p.id); return; } setDay(L.noteEntry(dayDoc(), p.id, { page: 2 })); show(ui.view); }, h('small.only-desk', null, 'Leave a question empty when there is nothing to say.')));
+}
+
+function page2(p, entry, ideas) {
+  const toPage1 = () => { setDay(L.noteEntry(dayDoc(), p.id, { page: 1 })); show(ui.view); };
+  const missing = (e) => L.missingPage2(e, ideas);
+  const card = (idea) => {
+    const o = L.openOf(entry, idea.id);
+    const id = `open-${idea.id}`;
+    const set = (patch) => { const e = L.entryOf(dayDoc(), p.id); const old = L.openOf(e, idea.id); edit(p.id, { open: { ...e.open, [idea.id]: { ...old, ...(typeof patch === 'function' ? patch(old) : patch) } } }); };
+    const pick = (patch, focus) => () => { set(patch); render(); if (focus) $(focus)?.focus({ preventScroll: true }); };
+    const news = idea.news.at(-1);
+    const about = h('div.gr', null, h('b.it', null, idea.name), h('small', null, `Open since ${L.shortDate(idea.since)}. ${news ? `Last news: ${news.text}` : 'No news yet.'}`));
+    if (o.choice === null) {
+      return h('div.idea', null, h('div.uh', null, about), h('div.two2', null,
+        button('btn.ghost', { id: `${id}-choice`, 'aria-label': `Skip ${idea.name}`, onclick: pick({ choice: 'skip' }, `${id}-after`) }, 'Skip'),
+        button('btn', { id: `${id}-update`, 'aria-label': `Update ${idea.name}`, onclick: pick({ choice: 'update' }, `${id}-news`) }, 'Update')));
+    }
+    if (o.choice === 'skip') return h('div.idea', null, h('div.uh', null, about, label('Skipped')), button('cp', { id: `${id}-after`, 'aria-label': `Update after all, ${idea.name}`, onclick: pick({ choice: 'update' }, `${id}-news`) }, 'Update after all'));
+    const outcome = (key, text, cls) => button(cls, { id: key === 'open' ? `${id}-outcome` : `${id}-${key}`, ...pressed(o.outcome === key), onclick: pick({ outcome: key }) }, text);
+    const closes = o.outcome === 'accept' || o.outcome === 'reject';
+    return h('div.idea', null, h('div.uh', null, about, button('cp', { id: `${id}-skip`, 'aria-label': `Skip ${idea.name}`, onclick: pick({ choice: 'skip' }, `${id}-after`) }, 'Skip')),
+      field({ id: `${id}-news`, text: L.Q.news, value: o.news, small: true, last: L.lastAnswer(allDays(), p.id, dayNow(), L.readNews(idea.id)), onInput: (v) => set({ news: v }) }),
+      h('div.sg', { role: 'group', 'aria-label': `What happens to ${idea.name}?` }, outcome('open', 'Keep open', 'k'), outcome('accept', 'Accept', 's1'), outcome('reject', 'Reject', 's2')),
+      closes && [
+        h(`p.sm.nt${o.outcome === 'reject' ? '.no' : ''}`, null, 'This idea becomes a decision.'),
+        field({ id: `${id}-why`, text: L.Q.why, value: o.why, small: true, onInput: (v) => set({ why: v }) }),
+        howField({ id: `${id}-how`, how: o.how, onPick: (x, on) => set((old) => ({ how: toggled(old.how, x, on) })),
+          after: field({ id: `${id}-details`, text: 'Details', hideLabel: true, hint: 'Details, if you like', value: o.details, small: true, onInput: (v) => set({ details: v }) }) }),
+      ]);
+  };
+  const split = Math.max(1, Math.floor(ideas.length / 2));
+  const done = `${L.ideasDone(entry, ideas)} of ${ideas.length} done. Skip or update each one.`;
+  return h('div.card.entry', null,
+    entryHead(p, { crumb: 'Page 2 of 2', title: h('span', null, 'Open ideas', h('span.only-desk', null, ` in ${p.name}`)), act: h('small.act', null, done), onBack: toPage1 }),
+    h(`div.ig${ideas.length === 1 ? '.solo' : ''}`, null, h('div', null, ideas.slice(0, split).map(card)), ideas.length > 1 && h('div', null, ideas.slice(split).map(card))),
+    footer(p, finishLabel(p.id), missing, () => finish(p.id), button('btn.ghost.only-desk', { id: 'to-page1', onclick: toPage1 }, icon('left'), 'Back')));
+}
+
+/** An earlier day, read only. */
+function dayEntry(p, entry, day) {
+  const state = entry.state === 'waiting' ? ['Not answered', ''] : STATE[entry.state];
+  const a = L.answersOf(entry);
+  const qa = (q, text) => h('div.qa', null, h('small', null, q), h('p', null, text));
+  const nameOf = (id) => [...p.ideas, ...p.decisions].find((x) => x.id === id || x.id === `${id}~${day}` || x.id.startsWith(`${id}~`))?.name ?? 'Idea';
+  const result = { open: 'Kept open.', accept: 'Accepted.', reject: 'Rejected.' };
+  return h('div.card', null, h('h2', { style: 'align-items:center;margin:0' }, p.name, label(...state)), entry.state === 'answered' && [
+    qa(L.Q.progress, a.progress ? 'Yes' : 'No'),
+    a.progressText && qa(L.Q.progressText, a.progressText), a.actions && qa(L.Q.actions, a.actions), a.blockers && qa(L.Q.blockers, a.blockers),
+    a.newIdeas.map((i) => qa('New idea', `${i.name}\n${i.why}`)),
+    a.newDecisions.map((d) => qa('New decision', `${d.name}\n${d.why}\n${L.sayHow(d.how, d.details)}`)),
+    a.updates.map((u) => qa(nameOf(u.id), [u.news, result[u.outcome], u.why, L.sayHow(u.how, u.details)].filter(Boolean).join('\n'))),
+  ]);
+}
+
+// ---------- what changes ----------
+
+const onlyMine = () => button('btn.ghost', { id: 'only-mine', onclick: () => { stopSort(); propose(null, null); render(); } }, 'Save only my ideas and decisions');
+const OP = { add: ['Added', 'g'], change: ['Changed', 'v'], remove: ['Removed', 'r'] };
+const PLACE = { status: 'Status', now: 'Where it stands', action: 'Next action item', blocker: 'Blocker', idea: 'New idea in', news: 'News on an idea in', close: 'Idea in', decision: 'New decision in' };
+
+function changeCard(c) {
+  const p = projectOf(c.project);
+  const update = (fn, ...args) => () => { ui.correcting = null; setDay({ ...dayDoc(), proposal: fn(dayDoc().proposal, c.id, ...args) }); render(); };
+  const old = (id) => p.decisions.find((d) => d.id === id);
+  const fromForm = c.by === 'form';
+  const lead = c.kind === 'close' ? `${cap(c.outcome)}, now a decision. ` : '';
+  const name = fromForm ? c.name : p.name;
+  let text = null;
+  if (c.op !== 'remove') {
+    const id = `${c.id}-text`;
+    const correct = (v) => { setDay({ ...dayDoc(), proposal: L.correctChange(dayDoc().proposal, c.id, v) }); };
+    if (ui.correcting !== c.id) text = button('new', { id, disabled: c.leftOut, onclick: () => { ui.correcting = c.id; render(); } }, h('span.sr', null, 'Correct: '), lead + c.text);
+    else if (c.kind === 'status') text = h('select.new', { id, 'aria-label': 'Status', onchange: (e) => correct(e.target.value) }, L.STATUSES.map((s) => h('option', { value: s, selected: s === c.text }, s)));
+    else {
+      const hint = h('small.xt', { hidden: true }, 'When this is empty, the first text is saved. Use Leave out to drop it.');
+      const area = h('textarea.new', { id, rows: 1, value: c.text, 'aria-label': `New text, ${name}`, oninput: () => { correct(area.value); fit(area); hint.hidden = area.value.trim() !== ''; } });
+      text = [area, hint];
+    }
+  }
+  const like = c.similar && old(c.similar);
+  const versus = c.against && old(c.against);
+  return h(`div.chg${c.leftOut ? '.out' : ''}`, null,
+    h('div.ct', null, label(...OP[c.op]), button('cp', { id: `${c.id}-out`, 'aria-label': `${c.leftOut ? 'Put back' : 'Leave out'}: ${name}, ${PLACE[c.kind]}`, onclick: update(L.setLeftOut, !c.leftOut) }, c.leftOut ? 'Put back' : 'Leave out')),
+    h('b', null, name), h('small', null, fromForm ? `${PLACE[c.kind]} ${p.name}` : PLACE[c.kind]),
+    c.old && h('p.old', null, h('span.sr', null, 'Before: '), c.old), text,
+    c.corrected && h('small.xt', null, 'Corrected by you'),
+    (c.how?.length > 0 || c.details) && h('small.xt', null, `How it was decided: ${L.sayHow(c.how, c.details)}`),
+    c.kind === 'close' && c.news && h('small.xt', null, `News of today: ${c.news}`),
+    like && !c.leftOut && h('div.ask', null, h('p', null, `This looks like ${like.name}, ${like.outcome} on ${L.shortDate(like.day)}: ${like.why}`),
+      h('div.btns', null, button('btn.ghost', { id: `${c.id}-old`, ...pressed(c.useOld), onclick: update(L.setUseOld, true) }, 'Open the old idea again'), button('btn.ghost', { id: `${c.id}-new`, ...pressed(!c.useOld), onclick: update(L.setUseOld, false) }, 'Keep as new'))),
+    versus && !c.leftOut && h('div.ask', null, h('p', null, `This goes against an earlier decision: ${versus.name}, ${L.shortDate(versus.day)}. ${versus.why}`),
+      h('p', { id: `${c.id}-q`, style: 'margin-top:8px' }, h('b', null, 'Does the new decision replace the old one?')),
+      h('div.btns', { role: 'group', 'aria-labelledby': `${c.id}-q` }, button('btn.ghost', { id: `${c.id}-yes`, ...pressed(c.replaces === true), onclick: update(L.setReplaces, true) }, 'Yes'), button('btn.ghost', { id: `${c.id}-no`, ...pressed(c.replaces === false), onclick: update(L.setReplaces, false) }, 'No'))));
+}
+function proposalCard(proposal) {
+  const kept = L.keptChanges(proposal).length;
+  const sorted = proposal.model !== null;
+  const notes = [
+    sorted && (isModel('haiku', proposal.model) ? 'Sorted by Haiku 5.5.' : whoAnswered('haiku', proposal.model === 'other' ? null : proposal.model)),
+    !sorted && needsAI(S.knowledge, dayDoc().entries) && 'Only your ideas and decisions. Action items, blockers and status stay as they are.',
+    proposal.dropped > 0 && `${plural(proposal.dropped, 'suggestion was', 'suggestions were')} left out because ${proposal.dropped === 1 ? 'it' : 'they'} did not match your answers.`,
+    proposal.changes.length > 0 && 'You can change a text by tapping it.',
+  ].filter(Boolean).join(' ');
+  return h('div.card.changes', null,
+    proposal.changes.length ? h('div.cg', null, proposal.changes.map(changeCard))
+      : h('div.chg', { style: 'margin-bottom:18px' }, h('b', null, 'Nothing changes for the team'), h('p', null, 'Your answers hold nothing new for the projects. The day is still saved in your diary.')),
+    h('p.miss', { id: 'miss', role: 'alert' }),
+    h('div.ft', null, h('small', null, notes), button(`btn.lg${L.openQuestions(proposal).length ? '.off' : ''}`, { id: 'go', onclick: saveAll }, kept ? `Save all ${kept}` : 'Save the day')));
+}
+function doneView(doc) {
+  const kept = doc.proposal ? L.keptChanges(doc.proposal).length : 0;
+  const out = doc.proposal ? doc.proposal.changes.length - kept : 0;
+  const waiting = store.writes.has('trial/knowledge') && !store.alone;
+  return h('div.done', null, h('div.okc', null, icon('check', 30)),
+    head(waiting ? 'That was it. Not saved online yet.' : 'Saved. That was it.'),
+    h('div.card', null, h('p.sm', null, `${kept ? `${plural(kept, 'change is', 'changes are')} in your projects.` : 'The day is in your diary.'}${out ? ` ${plural(out, 'change was', 'changes were')} left out.` : ''}`),
+      h('p.sm', { style: 'margin-top:8px' }, 'Go on with the next work day now, or come back tomorrow.'),
+      h('div.btns', null, button('btn.lg', { id: 'next-day', onclick: nextDay }, 'Next day'), button('btn.ghost', { id: 'to-projects', onclick: () => go('projects') }, 'See the projects'))));
+}
+
+// ---------- projects ----------
+
+function overviewTab(p) {
+  const last = p.now && L.lastAnsweredDay(allDays(), p.id, isSaved() ? L.addDays(dayNow(), 1) : dayNow());
+  return h('div.grid.two', null,
+    h('div.card', null, h('h2', null, 'Where it stands', last && h('small', null, `Last answered ${L.sayDay(last, dayNow())}`)), h('p.big', null, p.now),
+      h('div.next', null, h('b', null, 'Next action item'), h('span', null, p.actions[0]?.text ?? 'Nothing right now')),
+      h('div.next', null, h('b', null, 'Blockers'), p.blockers.length ? h('ul', null, p.blockers.map((b) => h('li', null, b.text))) : h('span', null, 'Nothing right now'))),
+    h('div.card', null, h('h2', null, 'Action items', h('small', null, String(p.actions.length))),
+      p.actions.length ? p.actions.map((a) => h('div.ms', null, h('i', { 'aria-hidden': 'true' }), h('span', null, a.text))) : h('p.sm', null, 'Nothing right now')));
+}
+
+const saidOn = (text, day) => `${/[.!?]$/.test(text) ? text : `${text}.`} ${cap(L.sayDay(day, dayNow()))}`;
+/** A list and the opened item. On a phone it is one or the other. */
+function picker(p, groups, detail) {
+  const all = groups.flatMap((g) => g.items);
+  if (!all.length) return h('div.card', null, h('h2', null, groups[0].title), h('p.sm', null, groups[0].empty));
+  const picked = all.find((x) => x.id === ui.sel[p.id]);
+  const open = picked ?? all[0];
+  const list = h('div.stack', null, groups.filter((g) => g.items.length).map((g) => h('div.card', null, h('h2', null, g.title, h('small', null, String(g.items.length))),
+    g.items.map((x) => button(`row.sd${x === open ? '.sel' : ''}`, { id: `pick-${x.id}`, onclick: () => { ui.sel[p.id] = x.id; render(); if (matchMedia('(max-width:860px)').matches) { scrollTo(0, 0); $('back')?.focus(); } } },
+      h('span.gr', null, h('b', null, x.name), h('small', null, g.sub(x))), icon('right'))))));
+  const closeIt = () => { const id = ui.sel[p.id]; delete ui.sel[p.id]; render(); $(`pick-${id}`)?.focus(); };
+  return h(`div.grid.tk${picked ? '.picked' : ''}`, null, list, h('div.card', null, h('div.backr.only-phone', null, back('Back to the list', closeIt)), detail(open)));
+}
+const story = (since, why, news) => [...news].reverse().map((n) => h('div.gw', null, h('b', null, L.shortDay(n.day)), h('p.sm', null, n.text)))
+  .concat(h('div.gw', null, h('b', null, L.shortDay(since)), h('p.sm', null, `New idea.${why ? ` ${why}` : ''}`)));
+const openDays = (from, to) => plural(L.daysBetween(from, to), 'day');
+
+function ideasTab(p) {
+  const items = [...p.ideas].sort((a, b) => (a.since < b.since ? 1 : -1));
+  const sub = (i) => (i.news.length ? saidOn(i.news.at(-1).text, i.news.at(-1).day) : i.since === dayNow() ? `${i.why} New today` : saidOn(i.why, i.since));
+  return picker(p, [{ title: 'Open ideas', items, sub, empty: 'No open ideas right now. You write a new one in your diary.' }], (i) => [
+    h('div.dh', null, h('h2.h3', null, i.name), label(i.since === dayNow() ? 'New today' : `Open for ${openDays(i.since, dayNow())}`, 'v')),
+    h('div.dec.idp', null, h('b', null, 'Why it is worth exploring'), h('p', null, i.why), h('small', null, L.dateOf(i.since))),
+    h('h2.mt', null, 'How the idea developed'), story(i.since, '', i.news),
+    h('p.sm', null, 'You accept or reject it in your diary. It then moves to Decisions.'),
+  ]);
+}
+const OUTCOME = { accepted: ['Accepted', 'g', ''], rejected: ['Rejected', 'r', '.no'], decided: ['Decided', 'v', '.idp'] };
+function decisionsTab(p) {
+  const of = (outcome) => p.decisions.filter((d) => d.outcome === outcome).sort((a, b) => (a.day < b.day ? 1 : -1));
+  const sub = (d) => `${saidOn(d.why, d.day)}${d.replacedBy ? '. Replaced' : ''}`;
+  const groups = [['Accepted ideas', 'accepted'], ['Rejected ideas', 'rejected'], ['Other decisions', 'decided']].map(([title, o]) => ({ title, items: of(o), sub, empty: 'No decisions yet.' }));
+  return picker(p, groups, (d) => {
+    const [name, cls, box] = OUTCOME[d.outcome];
+    const newer = d.replacedBy && p.decisions.find((x) => x.id === d.replacedBy);
+    const reopen = async () => {
+      $('reopen').disabled = true;
+      if (await caughtUp()) { render(); return; }
+      setDay(L.skipReopened(dayDoc(), p.id, d));
+      setKnowledge(L.reopenIdea(S.knowledge, p.id, d.id, Date.now()));
+      ui.tab[p.id] = 'ideas';
+      ui.sel[p.id] = d.id.split('~')[0];
+      render();
+      scrollTo(0, 0);
+    };
+    return [
+      h('div.dh', null, h('h2.h3', null, d.name), newer ? label('Replaced') : label(name, cls)),
+      h(`div.dec${box}`, null, h('b', null, 'Why'), h('p', null, d.why), h('b', null, 'How it was decided'), h('p', null, L.sayHow(d.how, d.details)), h('small', null, L.dateOf(d.day))),
+      newer && h('p.sm', { style: 'margin-top:12px' }, `Replaced on ${L.dateOf(newer.day)} by: ${newer.name}`),
+      d.idea && [h('h2.mt', null, 'The idea behind it'), story(d.idea.since, d.idea.why, d.idea.news),
+        h('div.ft', null, h('small', null, `The idea was open for ${openDays(d.idea.since, d.day)}`),
+          L.canReopen(p, d) ? button('btn.ghost', { id: 'reopen', onclick: reopen }, 'Open the idea again') : h('small', null, 'This idea was opened again.'))],
+    ];
+  });
+}
+
+// ---------- results ----------
+
+const seconds = (ms) => (ms === null ? 'None yet' : ms < 60_000 ? `${Math.round(ms / 1000)} s` : `${Math.floor(ms / 60_000)} min ${Math.round((ms % 60_000) / 1000)} s`);
+const share = (n, of) => (of ? `${Math.round((n / of) * 100)}%` : 'None yet');
+const num = (value, text) => h('div.num', null, h('strong', null, value), h('small', null, text));
+
+function modelCard(key) {
+  const { name } = MODELS[key];
+  const days = Array.isArray(ui.testDays) ? ui.testDays : [];
+  const got = days.map((d) => [d, resultOf(key, d.id)]).filter(([, r]) => r);
+  const sum = (f) => got.reduce((n, [, r]) => n + f(r), 0);
+  const bad = sum((r) => r.wrong + r.missed);
+  const all = bad + sum((r) => r.right);
+  const invented = sum((r) => r.invented.length);
+  const timed = got.filter(([, r]) => r.ms > 0);
+  const others = [...new Set(got.filter(([, r]) => !r.noCall && !r.failed && !isModel(key, r.modelApplied)).map(([, r]) => r.modelApplied ?? ''))];
+  const mine = ui.run?.key === key ? ui.run : null;
+  const full = days.length > 0 && got.length === days.length;
+  const failed = got.filter(([, r]) => r.failed).length;
+  return h('div.card', null,
+    h('h2', null, name, h('small', { role: 'status' }, `${got.length} of ${days.length}`)),
+    h('div.bar', { 'aria-hidden': 'true' }, h('i', { style: `width:${days.length ? (got.length / days.length) * 100 : 0}%` })),
+    got.length > 0 && h('div.nums', { style: 'margin-top:14px' },
+      num(share(bad, all), `wrong or missed, ${bad} of ${all}. Target: under 10%${full ? (bad / all < 0.1 ? '. Reached' : '. Not reached') : ''}`),
+      num(String(invented), `possibly invented. Target: 0${full ? (invented ? '. Look at them below' : '. Reached') : ''}`),
+      num(timed.length ? seconds(sum((r) => r.ms) / timed.length) : 'None yet', `on average for a day${failed ? `. ${plural(failed, 'day')} failed` : ''}`)),
+    others.length > 0 && h('p.sm', { style: 'margin-top:12px' }, whoAnswered(key, others.filter(Boolean).join(', '))),
+    mine?.code && h('p.miss', { role: 'alert', style: 'text-align:left' }, mine.code === 'delete' ? 'The earlier results could not be deleted. Try again.' : `Stopped. ${sayError(mine.code)} The days so far are kept.`),
+    h('div.btns', null,
+      mine?.on ? button('btn.ghost', { id: `stop-${key}`, onclick: () => mine.ctrl.abort() }, 'Stop')
+        : full ? button('btn.ghost', { id: `run-${key}`, disabled: ui.run?.on, onclick: () => runAgain(key) }, 'Run again')
+          : button('btn', { id: `run-${key}`, disabled: ui.run?.on || !days.length, onclick: () => runTests(key) }, got.length ? 'Go on with the test days' : 'Run the test days'),
+      mine?.on && h('small', { role: 'status', style: 'align-self:center' }, `Day ${Math.min(got.length + 1, days.length)} of ${days.length} is running.`)),
+    got.length > 0 && h('div.days', null, got.map(([d, r]) => {
+      const id = `d-${key}-${d.id}`;
+      return h('details', { open: ui.opened.has(id), ontoggle: (e) => (e.target.open ? ui.opened.add(id) : ui.opened.delete(id)) },
+        h('summary', { id }, d.title, h('small', null, r.failed ? 'Failed' : !(r.right + r.wrong + r.missed) ? 'Right, nothing to change' : `${r.right} right, ${r.wrong} wrong, ${r.missed} missed`)),
+        h('ul', null, r.details.map((x) => h('li', null, x)), !r.details.length && h('li', null, 'Nothing had to change, and nothing was proposed.'),
+          r.dropped > 0 && h('li', null, `${plural(r.dropped, 'suggestion')} dropped by the page`), h('li', null, r.noCall ? 'No text in the answers, so Claude was not asked' : seconds(r.ms))));
+    })));
+}
+function resultsView() {
+  const s = S.knowledge && L.useStats(S.knowledge);
+  const off = s && s.leftOut + s.corrected;
+  return [
+    h('div.top', null, head('Results'), h('p', null, 'What the trial has shown so far.')),
+    h('div.stack', null, checkCard(),
+      s && h('div.card', null, h('h2', null, 'Your own days', h('small', null, `${plural(s.answered, 'project')} answered`)), h('div.nums', null,
+        num(share(s.quick, s.answered), 'of answered projects took a minute or less. Target: at least half'),
+        num(seconds(s.median), 'is the middle time for one project'),
+        num(share(off, s.offered), `of the AI changes left out or corrected: ${s.leftOut} left out and ${s.corrected} corrected of ${s.offered}. Target: under 10%`))),
+      h('div', { style: 'margin:8px 4px 0' }, h('h2', { style: 'margin:0' }, 'Test days'),
+        h('p.sm', null, ui.testDays === 'failed' ? 'The test days could not be loaded.' : 'Made-up days with a known right answer. Each day is one question to Claude and uses your Claude plan.'),
+        ui.testDays === 'failed' && h('div.btns', null, button('btn.ghost', { id: 'load-days', onclick: () => { ui.testDays = null; loadTestDays(); } }, 'Try again'))),
+      modelCard('haiku'), modelCard('sonnet'),
+      s && h('div.card', null, h('h2', null, 'Start over'), h('p.sm', null, ui.reset === 'no' ? 'Begin the trial again with fresh projects.' : 'This deletes your diary, your projects and your times. The test days stay. It cannot be undone.'),
+        ui.reset === 'failed' && h('p.miss', { role: 'alert', style: 'text-align:left' }, 'Not everything could be deleted. Try again.'),
+        h('div.btns', null, ui.reset === 'no' ? button('btn.ghost', { id: 'reset', onclick: () => { ui.reset = 'ask'; render(); $('reset-no').focus(); } }, 'Start over')
+          : [button('btn.bad', { id: 'reset-yes', disabled: ui.reset === 'working', onclick: startOver }, 'Delete and start over'), button('btn.ghost', { id: 'reset-no', onclick: () => { ui.reset = 'no'; render(); $('reset').focus(); } }, 'Keep everything')]))),
+  ];
+}
+
+// ---------- time, and leaving the page ----------
+
+let tick = Date.now();
+function countTime() {
+  const now = Date.now();
+  const add = L.activeTime({ from: tick, to: now, lastInput: ui.lastInput, visible: !document.hidden });
+  tick = now;
+  const [name, pid] = splitView(ui.view);
+  if (!add || S.ready !== 'ok' || name !== 'answer' || isSaved() || !projectOf(pid)) return;
+  const entry = L.entryOf(dayDoc(), pid);
+  if (entry.state === 'waiting') setDay(L.noteEntry(dayDoc(), pid, { ms: entry.ms + add }), { quiet: true });
+}
+/** Time alone does not cause a write, but leaving the entry does. */
+function keepTime() {
+  countTime();
+  if (ui.unsavedTime && S.ready === 'ok') setDay(dayDoc());
+}
+setInterval(() => { countTime(); showSaved(); }, 1_000);
+for (const type of ['pointerdown', 'keydown', 'input']) addEventListener(type, () => { ui.lastInput = Date.now(); }, true);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { keepTime(); pushAll(); } else { tick = Date.now(); refresh(); }
+});
+addEventListener('pagehide', () => { keepTime(); pushAll(); });
+addEventListener('online', pushAll);
+addEventListener('hashchange', () => { if (readHash() !== ui.view) show(readHash()); });
+
+ui.view = readHash();
+load();
+if (ui.view === 'results') loadTestDays();
+</script>
+</body>
+</html>
