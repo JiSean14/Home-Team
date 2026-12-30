@@ -51,7 +51,7 @@ These amounts are guesses until real use is measured. Thinking is the least cert
 
 ## Steps
 
-One after the other, on one branch. Each needs the one before it. Only files in `trial/` change. Nothing goes into `main` without the owner's approval. Tests run with `node --test trial/logic.test.mjs`. Open boxes in T2 and T3 need the real AI, which only the owner's own page can ask.
+One after the other, on one branch. Each needs the one before it. Only files in `trial/` change. Nothing goes into `main` without the owner's approval. Tests run with `node --test trial/logic.test.mjs`. The open box in T2 needs the owner to sort and save one day on the page.
 
 ### T1. The daily form
 
@@ -71,17 +71,22 @@ One after the other, on one branch. Each needs the one before it. Only files in 
 - [x] Result: the day's answers become proposed changes, and only saved ones reach the project page
 - [x] Unit: an answer from the AI in the wrong form is refused, and acceptance checks 5, 16 and 24
 - [ ] Live: on the private page, the owner taps once to allow the AI. One full day is sorted and saved. With the AI switched off, the text is still there and **Try again** works
-- [ ] Perf: sorting a day takes under 30 seconds, and the page shows that it is working
+- [x] Perf: sorting a day takes under 30 seconds, and the page shows that it is working
 
 ### T3. Is the sorting right?
 
 - [x] Depends on: T2
 - [x] Files: `trial/days.json`, `trial/sorting.js`
 - [x] Change: 20 made-up days, each with the changes a careful person would make, written before the AI sees them. They include contradictions, an old blocker that is over, an empty field, an idea like a rejected one, and a day with nothing worth keeping
-- [ ] Result: one tap on **Run the test days** shows how many changes were right, wrong, missed or invented
+- [x] Result: one tap on **Run the test days** shows how many changes were right, wrong, missed or invented
 - [x] Unit: the counting is right on a day with known mistakes
-- [ ] Live: all 20 days run on the private page. Fewer than 1 in 10 changes are wrong or missed, and none is invented
-- [ ] Perf: the time for each day is written down
+- [x] Live: all 20 days run on the private page. Fewer than 1 in 10 changes are wrong or missed, and none is invented
+- [x] Perf: the time for each day is written down
+
+Haiku 5.5 on 30 December 2026: 29 of 29 expected changes right, none wrong, missed or invented. A day took 3 seconds on average and 8 at most. This was one run of days written by Claude, so real answers may do worse. Reading every reply also showed two weak spots that the score does not count:
+
+- "Call the supplier about the test cards" stayed in the list after the cards had arrived, on two days.
+- "A check takes two days" took the question off the list, but the answer itself was not kept, on two days.
 
 ### T4. Five days of use
 
