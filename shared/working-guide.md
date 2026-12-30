@@ -43,8 +43,6 @@ Something learned, or how the owner likes to work, goes here. A rule for one fea
 - **Test and live never share data or keys.** Prove that the test copy cannot reach the live server.
 - **Write everything in a repository as if strangers read it.** It may have to be public for a while, for example for free checks. Tell the owner when it can go back to private.
 
-Phone apps have more: [the mobile kit](../kits/mobile/README.md).
-
 ## Keep this true
 
 Add a line when something cost more than one try. When a mistake comes back, a line is not enough: use `correct`, which makes it impossible.

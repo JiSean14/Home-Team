@@ -8,7 +8,7 @@ What is being built, for whom, and what is left out. One page. `setup` fills in 
 - **Kind of product:** A web app, used in a browser on a computer and installable on a phone from the browser, like Excalidraw. Not a store app.
 - **Business model:** None. It is an internal tool.
 - **Accounts, server, sync:** Yes, accounts and a server, so that it works from any device.
-- **Look:** Not chosen yet. The owner asked for similar products to explore first.
+- **Look:** Light, soft and friendly, from a picture the owner chose. [design.md](design.md) describes it. The owner did not like the look of Linear, Notion, Slite, Guru or Sensay.
 - **Where it is run from, and the first countries:** Malaysia. It must be reachable at any time, from any device.
 - **Accounts that exist already:** GitHub, Vercel and Expo.
 - **Devices to test on:** An Android phone, an iPhone and a Windows laptop.

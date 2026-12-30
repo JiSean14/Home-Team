@@ -4,7 +4,17 @@ What each screen does and how it looks today. If the product differs from this p
 
 ## How it looks
 
-_Colors, type, spacing and feel, in a few lines. Exact values are in the theme file that [tech-stack.md](../shared/tech-stack.md) names._
+Taken from a dashboard picture the owner chose. It is someone else's design, so it guides the feel and is not copied or kept here. No screen has been drawn or approved yet.
+
+- **Feel:** calm, roomy and friendly. A greeting by name opens the first page.
+- **Colors:** white cards on a very pale lavender page. One strong violet-blue for the menu, main buttons and whatever is selected. Near-black for text and the most important button. Green and red only for status. Light and dark versions.
+- **Shape:** large rounded corners, soft shadows, almost no lines.
+- **Type:** a rounded, geometric sans serif. Large, bold greeting, small gray details.
+- **Layout on a computer:** a slim violet menu with icons on the left, search at the top, and cards of different sizes in a grid.
+- **Progress:** thin bars and rings with the percentage beside them, and small colored labels.
+- **Pictures:** a few simple line drawings with violet accents.
+
+Different from the picture: small gray text must be dark enough to read, every menu icon needs a name, and phones need a layout of their own.
 
 ## Screens
 

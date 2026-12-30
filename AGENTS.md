@@ -17,7 +17,6 @@ pstack names some tools from Cursor. [Its own page](.claude/docs/harness/claude-
 | `~/.claude/rules/pstack-models.md` | [.claude/rules/pstack-models.md](.claude/rules/pstack-models.md) |
 | `/deslop` | Reread the diff before the commit, and cut what is not needed |
 | `control-ui` | The project's own `verify-*` skill, else Playwright |
-| `control-ui`, for a phone app | The virtual phone in `kits/mobile/`, and a browser copy for looks |
 | `gh pr ...`, when it is refused in the cloud | `gh api` with the same request |
 
 ## Owner rules
@@ -54,5 +53,4 @@ What was tried and tested goes in the pull request. What stays open goes under "
 | [shared/launch-checklist.md](shared/launch-checklist.md) | Everything before the public gets it |
 | [shared/decisions.md](shared/decisions.md) | What was decided, and why |
 | [setup/](setup/) | First questions, and the cloud environment |
-| `kits/mobile/` | Only for phone apps. Read its README before touching one |
 | `app/` | The code, once there is some |

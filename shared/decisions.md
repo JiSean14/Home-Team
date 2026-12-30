@@ -15,11 +15,6 @@ pstack has nothing that describes the product as a whole. The brief, the design 
 
 Two smaller ways were tried in new cloud chats, and neither loaded: naming the plugin in `.claude/settings.json`, and keeping it as one plugin folder. As ordinary skills it needs no download and no permission. It changes only when someone runs [update-pstack.sh](../setup/update-pstack.sh).
 
-## The gestures and animations skills
-From github.com/software-mansion-labs/skills, `skills/react-native-best-practices/references`, commit `c957b4e`, unedited, MIT. They make the touch and animation libraries most React Native apps use. pstack has nothing for these.
-
-Phone apps have their own lessons in [the touch checklist](../kits/mobile/touch-checklist.md).
-
 ## Looked at and left out
 - `deanpeters/Product-Manager-Skills`: its license forbids commercial use.
 - `gdroz3r/mobile-security-review`: no license.
@@ -28,4 +23,6 @@ Phone apps have their own lessons in [the touch checklist](../kits/mobile/touch-
 
 ## This project
 
-Nothing yet.
+**A web app, not a store app, December 2026.** It installs from the browser, on a phone too. So the template's phone app kit and its two touch and animation skills were taken out.
+
+**Medium thinking, December 2026.** The owner chose it over large to use less of the allowance. [pstack-models.md](../.claude/rules/pstack-models.md) holds it, and `/setup-pstack` changes it.

@@ -2,8 +2,6 @@
 
 Filled in when the first code is designed, then kept true.
 
-A phone app starts from [the mobile kit](../kits/mobile/README.md).
-
 | Part | Choice | Why, and when it was chosen |
 |---|---|---|
 | Framework | {{FRAMEWORK}} | |

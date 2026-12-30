@@ -3,13 +3,13 @@
 # A value `<model> <effort>`, such as `opus high`, is the subagent tool's model and effort. Pass both on every spawn.
 # This file is in the project and not in `~/.claude/rules/`, because a cloud machine forgets its home folder. `setup-pstack` must read and write it here.
 # defaults: 3
-# budget: large (xhigh)
-feature, refactoring: opus xhigh
-bug-fix: opus xhigh
-perf-issue: opus xhigh
-hillclimb: opus xhigh
-judgment and prose: opus xhigh
-arena runners: fable high, opus high, inherit-parent
-arena cross-judge pool: opus high, inherit-parent
-swarm workers: opus high
-interrogate reviewers: fable high, opus high, inherit-parent
+# budget: medium (high)
+feature, refactoring: opus high
+bug-fix: opus high
+perf-issue: opus high
+hillclimb: opus high
+judgment and prose: opus high
+arena runners: fable medium, opus medium, inherit-parent
+arena cross-judge pool: opus medium, inherit-parent
+swarm workers: opus medium
+interrogate reviewers: fable medium, opus medium, inherit-parent

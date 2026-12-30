@@ -2,8 +2,6 @@
 
 Everything to do before the public gets it, besides building. Copy it to `shared/launch-plan.md` early, take out what does not apply, and tick it there. Prices and rules change: confirm each on its own page.
 
-Phone apps also need [store-rules.md](../kits/mobile/store-rules.md).
-
 ## 1. Start early, free
 
 - [ ] Find real testers. More than needed, because people drop out. *Owner*
