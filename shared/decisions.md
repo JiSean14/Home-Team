@@ -25,6 +25,6 @@ Two smaller ways were tried in new cloud chats, and neither loaded: naming the p
 
 **A web app, not a store app, December 2026.** It installs from the browser, on a phone too. So the template's phone app kit and its two touch and animation skills were taken out.
 
-**A daily diary feeds the handover, December 2026.** The owner found forms for projects and notes too hard to fill in, and wants a few rough points at the end of each day. Home Base sorts them and updates what the team already knows. This needs AI, which was left out at first. Files stay in SharePoint as links.
+**A daily diary for each project feeds the handover, December 2026.** The owner found separate forms for projects and notes too hard to fill in, and one empty box too vague. So each project asks the same few questions every day, can be skipped with a button, and offers yesterday's answers to copy. Home Base sorts the answers and updates what the team already knows. This needs AI, which was left out at first. Files stay in SharePoint as links.
 
 **Medium thinking, December 2026.** The owner chose it over large to use less of the allowance. [pstack-models.md](../.claude/rules/pstack-models.md) holds it, and `/setup-pstack` changes it.

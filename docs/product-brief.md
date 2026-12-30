@@ -18,16 +18,23 @@ What is being built, for whom, and what is left out. One page. **Draft: waits fo
 
 When someone on the team leaves or is away for long, two things hurt. What they knew was only in their head, and the files they used are hard to find in SharePoint. We know this from the owner. No other team member has been asked yet.
 
-A handover written in the last week comes too late, and a long form does not get filled in. So Home Base asks for a few rough points at the end of each work day, like a diary, and builds the team's knowledge from them.
+A handover written in the last week comes too late, and a long form does not get filled in. So Home Base asks a few guiding questions about each project at the end of the work day, like a diary, and builds the team's knowledge from the answers.
 
 ## The smallest useful version
 
 For one team of 2 to 5 people. The diary fills it, and the handover is what it is for.
 
-1. **Diary.** One empty box at the end of the day. A few rough points are enough, in any order, and nobody has to choose a project or a category.
-2. **Sorting.** AI turns the points into structured knowledge: project status, next steps, how something is done, decisions and people to contact.
+1. **Diary.** Each project has its own entry every day. You answer it or press **Skip**. The questions are:
+   - Any progress today? If yes, what is the progress?
+   - What are the next action items?
+   - What are our blockers today?
+   - Any decisions explored, and why?
+   - Any decisions finalized, and why?
+
+   Every written answer can start as a copy of yesterday's, so that a small change takes a few words.
+2. **Sorting.** AI turns the answers into structured knowledge: project status, action items, blockers, decisions and how something is done.
 3. **Comparing.** It compares them with what the team already knows, and proposes what to add, change or remove. The writer sees the list and saves it with one tap.
-4. **One small question.** After saving, at most one short question fills a gap. It can be skipped.
+4. **One small question.** After the last project, at most one short question fills a gap that the daily questions do not cover, such as how something is done or whom to contact. It can be skipped.
 5. **Knowledge that grows.** Each note and project shows which days it came from. Every older version can be brought back.
 6. **Handover.** Choose who is leaving or away, from when, and who takes over. Home Base puts that person's projects, notes and links on one page, with what is missing as questions. Anyone on the team can start one, also when a colleague is suddenly away.
 7. **Search** finds projects, notes, file links and people in one place.
@@ -38,7 +45,7 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
 
 | Left out | Why |
 |---|---|
-| Long forms for projects and notes | They ask for too much at once. A page can still be corrected by hand |
+| Separate forms for notes and contacts | The diary and its small question fill them. A page can still be corrected by hand |
 | Asking the AI questions about the knowledge | Search comes first |
 | Import from Excel | The diary builds the knowledge up, and a small team can name its projects once |
 | Uploading files | There would be two versions, and company files outside SharePoint |
@@ -48,14 +55,14 @@ For one team of 2 to 5 people. The diary fills it, and the handover is what it i
 
 ## How we will know it works
 
-- **People keep writing.** After a month, each person writes on most work days, and it takes under two minutes.
+- **People keep writing.** After a month, each person finishes the diary on most work days. It takes about a minute for each project they answer. Few projects are skipped every day.
 - **The sorting is right.** Writers leave out or correct fewer than 1 in 10 proposed changes.
 - **A real handover works without the old Excel file.** We count the questions the person who takes over still had to ask.
 
 ## Open questions
 
 - **May the team's work information be kept outside the company's own systems, and may diary text be sent to an AI company to be sorted?** The company has not been asked yet. Until it says yes, only made-up information goes in. A no to the AI part would take away the heart of this version.
-- **Which AI service, and what may it cost each month?** Each diary entry costs money. The price is worked out before the owner approves any spending.
+- **Which AI service, and what may it cost each month?** Each day's answers cost money to sort. The price is worked out before the owner approves any spending.
 - **How do people sign in?** With the company's Microsoft account, or with an invitation by email. The first needs the company's IT team.
 - **Does a daily habit need a reminder outside Home Base,** such as an email or a phone notification at the end of the day?
 - Is the name free? Check the web and a trademark register by hand.

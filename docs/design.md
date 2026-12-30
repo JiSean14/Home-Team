@@ -23,29 +23,31 @@ People and projects in the pictures are made up. [index.html](pictures/index.htm
 | Screen | For | Reached from |
 |---|---|---|
 | Sign in | Letting only the team in | Opening Home Base |
-| [Home](pictures/4-home.png), also [dark](pictures/9-home-dark.png) | Today's diary box, and what is going on | Menu |
-| Diary, on a [phone](pictures/1-diary-phone.png) and a [computer](pictures/2-diary.png) | Writing the day, checking what changes, and earlier days | Menu, Home |
+| [Home](pictures/5-home.png), also [dark](pictures/10-home-dark.png) | Which projects wait for today's answers, and what is going on | Menu |
+| Diary, on a [phone](pictures/1-diary-phone.png) and a [computer](pictures/2-entry.png) | One entry for each project, and earlier days | Menu, Home |
+| [What changes](pictures/3-diary.png) | Checking what the answers change for the team | The end of the diary |
 | Projects | All projects with owner and status | Menu |
-| [Project](pictures/6-project.png) | Everything about one project | Projects, Home, search, a handover |
+| [Project](pictures/8-project.png) | Everything about one project | Projects, Home, search, a handover |
 | Knowledge | All notes, by kind | Menu |
-| [Note](pictures/3-note.png) | One piece of knowledge and how it grew | Knowledge, search, a project |
-| [Search results](pictures/7-knowledge.png) | Finding anything | The search field |
+| [Note](pictures/6-note.png) | One piece of knowledge and how it grew | Knowledge, search, a project |
+| [Search results](pictures/9-knowledge.png) | Finding anything | The search field |
 | Handovers | Current, coming and past handovers, and starting one | Menu |
-| [Handover](pictures/5-handover.png) | Taking over someone's work | Handovers, Home |
+| [Handover](pictures/7-handover.png) | Taking over someone's work | Handovers, Home |
 | Team | Who is on the team, who is away, and inviting people | Menu. On a phone, the picture on Home |
 
-[Two more phone screens](pictures/8-phones.png) show Home and Handover. On a phone the menu is at the bottom.
+[Three more phone screens](pictures/4-phones.png) show What changes, the small question and Handover. On a phone the menu is at the bottom.
 
 ## Main flow
 
-1. At the end of the day a person writes a few rough points and presses **Done for today**.
-2. Home Base sorts them, compares them with what is there, and shows what it would add, change or remove.
-3. The person leaves out what is wrong and saves the rest with one tap.
-4. Home Base may ask one small question. Answering takes a few words, and **Skip** is always there.
-5. Someone will be away. They, or a colleague, start a handover with the dates and the person who takes over.
-6. The missing parts become the small questions in that person's diary, until they leave.
-7. On the first day away, the colleague who takes over becomes the owner of the projects.
-8. When the person comes back, Home Base asks whether they take their projects back.
+1. At the end of the day a person opens the diary. It lists the projects they own.
+2. For each project they answer the questions or press **Skip**. The day is done when no project is left.
+3. Home Base sorts the answers of all projects, compares them with what is there, and shows once what it would add, change or remove.
+4. The person leaves out what is wrong and saves the rest with one tap.
+5. Home Base may ask one small question. Answering takes a few words, and **Skip** is always there.
+6. Someone will be away. They, or a colleague, start a handover with the dates and the person who takes over.
+7. The missing parts become the small questions in that person's diary, until they leave.
+8. On the first day away, the colleague who takes over becomes the owner of the projects.
+9. When the person comes back, Home Base asks whether they take their projects back.
 
 ## Rules that hold everywhere
 
@@ -63,39 +65,57 @@ People and projects in the pictures are made up. [index.html](pictures/index.htm
 
 Every list shows its real layout while it loads. A failed load says so and has a **Try again** button.
 
-**Home.** Opens with the diary box. Below it are your projects, the next handover, new notes and the team. After you save, the box shows that today is done, and you can still add more.
+**Home.** Opens with today's diary: each of your projects with its status, **Skip** and **Answer**. Beside and below it are the next handover, new notes and the team.
 
-**Diary, writing.** One box and one button. There are no fields to choose from. A missed day is not shown as a failure, and an entry can be for an earlier day.
+**Diary, today.** Lists your projects as waiting, answered or skipped, and counts how many are done. A project is skipped only when you press **Skip**. A skip can be undone the same day and changes nothing in the knowledge. Projects left open yesterday are marked as not answered and do not pile up.
 
-**Diary, what changes.** Each change says Added, Changed or Removed, where it belongs, and the old and the new text. **Leave out** drops one change. Tapping the new text corrects it. When nothing is worth keeping, it says so, and the day is still saved in the diary. When sorting fails, the text is kept and **Try again** appears.
+**Diary, one project.** Asks the questions in this order:
 
-**Diary, one small question.** Chosen in this order: a gap in a coming handover, something today's text left open, a project not mentioned for 14 days.
+| Question | Answer | Shown |
+|---|---|---|
+| Any progress today? | Yes or No | Always. The only one that must be answered |
+| What is the progress? | Text | After Yes |
+| What are the next action items? | Text | Always |
+| What are our blockers today? | Text | Always |
+| Any decisions explored, and why? | Text | Always |
+| Any decisions finalized, and why? | Text | Always |
+
+- An empty field shows yesterday's answer in gray, so that you see what a copy would bring. Gray text is not saved.
+- **Copy yesterday** puts yesterday's answer into the field, ready to edit. It adds to text that is already there and never replaces it. **Undo copy** takes it out.
+- When yesterday was skipped, the button offers the last answer and names its day, such as **Copy Fri 1 Jan**. Without an earlier answer there is no button.
+- A field left empty does not remove anything by itself. An old blocker is proposed as removed only when an answer shows that it is over.
+- An explored decision is kept as open. When it is finalized later, the same decision becomes final and keeps its reasons.
+- **Save and next** opens the next waiting project. On the last one it is **Save and finish**. Half-written answers are kept.
+
+**Diary, what changes.** The changes from all projects are in one list. Each says Added, Changed or Removed, where it belongs, and the old and the new text. **Leave out** drops one change. Tapping the new text corrects it. When nothing is worth keeping, it says so, and the day is still saved in the diary. When sorting fails, the text is kept and **Try again** appears.
+
+**Diary, one small question.** Chosen in this order: a gap in a coming handover, something today's answers left open, a project skipped for 14 days in a row.
 
 **Note.** Three kinds: how it is done, a decision, or a person. The right side shows each change with its date and writer. It never shows the diary text itself.
 
-**Project.** Shows where it stands, the next step, what is stuck, notes, owner, milestones, action items and file links. **Edit** corrects any of it by hand. A new project needs only a name, and the diary can start one as well.
+**Project.** Shows where it stands, the next action item, blockers, decisions, notes, owner, milestones, action items and file links. **Edit** corrects any of it by hand. A new project needs only a name. It is in its owner's diary from that day.
 
 **Search results.** Buttons above the list narrow it to one kind.
 
 **Handover.** Each project has four parts: status, how it is done, decisions, and people.
 
-- Status is ready when it has a next step and changed in the last 14 days.
+- Status is ready when it has a next action item and changed in the last 14 days.
 - Each other part is ready when it has one note, or when someone marked it "Nothing to add".
 - The ring counts ready parts. Each missing part becomes a question under **Ask while ... is here**.
 - **Ask in ...'s diary** puts those questions first in that person's diary. It sends no email.
-- **First two weeks** lists the dated next steps and action items in the 14 days after the handover starts.
+- **First two weeks** lists the dated action items in the 14 days after the handover starts.
 
 ## Acceptance checks
 
 1. Someone who is not on the team cannot open any page or read any information.
-2. A person writes three rough points on a phone and saves the result in under two minutes, without choosing a project or a category.
+2. The diary shows one entry for each project the person owns. The day is not done until each one is answered or skipped with the button.
 3. Points about an existing project change that project. They do not make a second one.
 4. When new text contradicts existing knowledge, the old text is proposed as changed or removed, and both versions are shown.
 5. Nothing appears for colleagues before the writer saves, and a change that was left out never appears.
 6. No proposed change holds a fact that is in neither the diary text nor the existing knowledge.
 7. An older version of a note and a removed piece of knowledge can be brought back.
 8. A diary is not visible to a colleague in any list, search result, note or handover.
-9. At most one question is asked each day, and it can be skipped.
+9. At most one small question is asked each day, after the last project, and it can be skipped.
 10. A handover shows all projects and notes of the person, and the right number of missing parts.
 11. Answering a question in the diary takes it off the handover.
 12. A colleague can start a handover for someone who is suddenly away.
@@ -103,3 +123,6 @@ Every list shows its real layout while it loads. A failed load says so and has a
 14. A file link shows its description and opens the file in SharePoint.
 15. All pages work in light and dark, on an Android phone, an iPhone and a Windows laptop, and with the largest text.
 16. When the connection or the sorting fails, the typed text is still there.
+17. Every written answer can be copied from the last one with one tap and edited. A copy never replaces text that was typed.
+18. After No to "Any progress today?", the question about the progress is gone and the entry can be saved at once.
+19. One project can be answered on a phone in about a minute.
